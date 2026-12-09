@@ -1,0 +1,56 @@
+id: security-zk-quiz
+roadmapSlug: security-zk
+title: Quiz — Segurança, Auditoria & ZK
+description: Teste seu olhar de auditor em vulnerabilidades EVM, fuzzing/invariantes e fundamentos de Zero-Knowledge Proofs.
+difficulty: advanced
+questions:
+  - id: sec-q1
+    topicId: sec-common-vulns
+    prompt: Qual padrão de codificação em Solidity é a primeira linha de defesa contra ataques de Reentrancy?
+    options:
+      - Usar apenas `tx.origin` para autenticação
+      - "Checks-Effects-Interactions (CEI): validar condições, atualizar o estado interno e só então fazer chamadas externas"
+      - Substituir `uint256` por `uint8`
+      - Tornar todas as funções `payable`
+    correctIndex: 1
+    explanation: Seguindo CEI (frequentemente combinado com ReentrancyGuard), quando o contrato externo tenta reentrar, o saldo/estado já foi atualizado.
+  - id: sec-q2
+    topicId: sec-common-vulns
+    prompt: "Por que usar o preço spot de uma única pool AMM (ex: `getReserves()`) como oráculo de colateral em um protocolo de lending é crítico?"
+    options:
+      - Porque `getReserves()` consome muito gas
+      - Porque um atacante pode usar um Flash Loan para distorcer o preço spot na mesma transação e drenar o protocolo
+      - Porque AMMs não funcionam com ERC-20
+      - Porque só funciona na rede de testes
+    correctIndex: 1
+    explanation: Com Flash Loans sem colateral, um atacante manipula reservas de uma pool AMM atomicamente na mesma transação, enganando protocolos que confiam no preço instantâneo.
+  - id: sec-q3
+    topicId: sec-fuzzing-invariants
+    prompt: Qual a diferença entre Stateless Fuzzing e Stateful Invariant Testing no Foundry?
+    options:
+      - Stateless testa apenas funções `view`
+      - Stateful Invariant Testing executa sequências aleatórias de múltiplas chamadas de função mantendo o estado entre elas e verifica se propriedades globais permanecem sempre verdadeiras
+      - Invariant Testing substitui a necessidade de auditoria humana
+      - Não há diferença prática entre ambos
+    correctIndex: 1
+    explanation: "Bugs complexos em DeFi muitas vezes só surgem após uma sequência específica de ações (ex: deposit -> borrow -> liquidate); testes de invariantes com estado exploram essas sequências automaticamente."
+  - id: sec-q4
+    topicId: zk-fundamentals
+    prompt: Quais são as três propriedades matemáticas fundamentais de uma prova Zero-Knowledge?
+    options:
+      - Velocidade, Descentralização e Escalabilidade
+      - Completude (Completeness), Solidez (Soundness) e Conhecimento Zero (Zero-Knowledge)
+      - Confidencialidade, Integridade e Disponibilidade
+      - Consistência, Disponibilidade e Tolerância a Partições
+    correctIndex: 1
+    explanation: Completude garante que um provador honesto convence o verificador; Solidez impede um provador desonesto de forjar provas; Zero-Knowledge garante que nada além da validade é revelado.
+  - id: sec-q5
+    topicId: zk-fundamentals
+    prompt: Qual vantagem estrutural os zk-STARKs possuem em relação a zk-SNARKs clássicos como Groth16?
+    options:
+      - Provas muito menores em bytes na L1
+      - Não exigem Trusted Setup (são transparentes) e baseiam-se em funções hash (resistentes a computadores quânticos)
+      - Não precisam de circuitos ou restrições
+      - Só funcionam no Bitcoin
+    correctIndex: 1
+    explanation: STARKs dispensam cerimônia de Trusted Setup e não dependem de emparelhamentos de curvas elípticas, ao custo de provas maiores que Groth16.

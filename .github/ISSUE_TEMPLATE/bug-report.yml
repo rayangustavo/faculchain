@@ -1,0 +1,19 @@
+name: Reportar Bug ou Link Quebrado
+description: Reporte um erro na plataforma ou um link quebrado no conteúdo
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Página / URL afetada
+      placeholder: "Ex: /pt/roadmaps/ethereum"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: O que aconteceu?
+      description: Descreva o problema e como reproduzir.
+    validations:
+      required: true

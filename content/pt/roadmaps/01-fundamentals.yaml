@@ -1,0 +1,145 @@
+id: fundamentals
+slug: fundamentals
+order: 1
+title: Fundamentos & Criptografia
+subtitle: A base matemática e de sistemas distribuídos por trás de qualquer blockchain
+description: >-
+  Antes de escrever um contrato inteligente ou rodar um nó Bitcoin, você precisa
+  dominar funções hash, assinaturas digitais, árvores de Merkle, redes P2P e
+  algoritmos de consenso tolerantes a falhas bizantinas.
+accentColor: amber
+estimatedHours: 35
+difficulty: beginner
+prerequisites: []
+stages:
+  - id: crypto-primitives
+    order: 1
+    title: Primitivas Criptográficas
+    description: As ferramentas matemáticas que garantem integridade, autenticidade e imutabilidade.
+    topics:
+      - id: hash-functions
+        title: Funções Hash Criptográficas (SHA-256 e Keccak-256)
+        summary: >-
+          Entenda determinismo, efeito avalanche, resistência a pré-imagem e
+          colisões, e por que Bitcoin usa SHA-256 enquanto Ethereum usa Keccak-256.
+        estimatedMinutes: 90
+        prerequisites: []
+        quizId: fundamentals-quiz
+        subtopics:
+          - Propriedades (unidirecionalidade, efeito avalanche, resistência a colisão)
+          - SHA-256 no Bitcoin (double-SHA256 e blocos)
+          - Keccak-256 no Ethereum (endereços e seletores de função)
+          - Hash pointers e cadeias encadeadas (hash chains)
+        resources:
+          - title: "Learn Me a Bitcoin — Hash Functions"
+            url: https://learnmeabitcoin.com/technical/cryptography/hash-function/
+            type: article
+            language: en
+            free: true
+          - title: "3Blue1Brown — How secure is 256 bit security?"
+            url: https://www.youtube.com/watch?v=S9JGmA5_unY
+            type: video
+            language: en
+            free: true
+      - id: asymmetric-cryptography
+        title: Criptografia Assimétrica, ECDSA e Ed25519
+        summary: >-
+          Como pares de chaves pública/privada em curvas elípticas (secp256k1 e
+          Ed25519) permitem assinar transações sem revelar segredos.
+        estimatedMinutes: 120
+        prerequisites:
+          - hash-functions
+        quizId: fundamentals-quiz
+        subtopics:
+          - Chaves privadas, chaves públicas e derivação de endereços
+          - Curva secp256k1 (Bitcoin e Ethereum) vs Ed25519 (Solana)
+          - Assinaturas ECDSA vs Schnorr (BIP-340)
+          - Carteiras HD (BIP-32, BIP-39 mnemonics e BIP-44)
+        resources:
+          - title: "Learn Me a Bitcoin — Public Key Cryptography"
+            url: https://learnmeabitcoin.com/technical/keys/
+            type: article
+            language: en
+            free: true
+          - title: "Andrea Corbellini — Elliptic Curve Cryptography"
+            url: https://andrea.corbellini.name/2015/05/17/elliptic-curve-cryptography-a-gentle-introduction/
+            type: article
+            language: en
+            free: true
+      - id: merkle-trees
+        title: Merkle Trees e Merkle Patricia Tries
+        summary: >-
+          Estruturas de dados autenticadas que permitem verificar inclusão de
+          transações e estados com provas logarítmicas (light clients).
+        estimatedMinutes: 90
+        prerequisites:
+          - hash-functions
+        quizId: fundamentals-quiz
+        subtopics:
+          - Construção de uma Merkle Tree binária e Merkle Root
+          - Merkle Proofs (SPV / Light Clients)
+          - Modified Merkle Patricia Trie no Ethereum
+          - Introdução a Verkle Trees
+        resources:
+          - title: "Ethereum.org — Merkle Patricia Trie"
+            url: https://ethereum.org/en/developers/docs/data-structures-and-encoding/patricia-merkle-trie/
+            type: docs
+            language: en
+            free: true
+          - title: "Learn Me a Bitcoin — Merkle Root"
+            url: https://learnmeabitcoin.com/technical/block/merkle-root/
+            type: article
+            language: en
+            free: true
+  - id: distributed-systems
+    order: 2
+    title: Sistemas Distribuídos & Consenso
+    description: Como milhares de nós desconhecidos concordam sobre o mesmo estado sem autoridade central.
+    topics:
+      - id: p2p-networking
+        title: Redes P2P, Gossip Protocol e Mempool
+        summary: >-
+          Propagação de blocos e transações em redes sem servidor central,
+          descoberta de peers e o papel da mempool.
+        estimatedMinutes: 90
+        prerequisites:
+          - hash-functions
+        quizId: fundamentals-quiz
+        subtopics:
+          - Topologia P2P e descoberta de nós (DNS seeds, Kademlia DHT)
+          - Protocolos de Gossip e propagação de mensagens
+          - Mempool, taxas e ordenação de transações
+          - Ataques de rede (Eclipse e Sybil)
+        resources:
+          - title: "Ethereum.org — Networking Layer"
+            url: https://ethereum.org/en/developers/docs/networking-layer/
+            type: docs
+            language: en
+            free: true
+      - id: consensus-mechanisms
+        title: Problema dos Generais Bizantinos e Consenso (PoW, PoS, BFT)
+        summary: >-
+          Entenda o problema do gasto duplo, consenso de Nakamoto (Proof of
+          Work), Proof of Stake com slashing e algoritmos BFT (PBFT/CometBFT).
+        estimatedMinutes: 150
+        prerequisites:
+          - p2p-networking
+          - asymmetric-cryptography
+        quizId: fundamentals-quiz
+        subtopics:
+          - Problema dos Generais Bizantinos e Tolerância BFT (3f + 1)
+          - Safety vs Liveness e Teorema CAP / FLP
+          - Proof of Work (Consenso de Nakamoto e cadeia de maior trabalho)
+          - Proof of Stake (finalidade probabilística vs econômica e slashing)
+          - Incentivos criptoeconômicos e Teoria dos Jogos
+        resources:
+          - title: "MIT 15.S12 — Blockchain and Money (Gary Gensler)"
+            url: https://ocw.mit.edu/courses/15-s12-blockchain-and-money-fall-2018/
+            type: course
+            language: en
+            free: true
+          - title: "Ethereum.org — Consensus Mechanisms"
+            url: https://ethereum.org/en/developers/docs/consensus-mechanisms/
+            type: docs
+            language: en
+            free: true

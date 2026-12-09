@@ -1,0 +1,33 @@
+roadmapSlug: ethereum
+title: Ethereum & Ecossistema EVM
+cards:
+  - id: fc-eth-1
+    topicId: eth-accounts-evm
+    front: Quais são os 4 campos que compõem o estado de toda conta no Ethereum?
+    back: "1) nonce (contador de transações/contratos criados);\n2) balance (saldo em wei);\n3) storageRoot (raiz da Merkle Patricia Trie de storage);\n4) codeHash (hash do bytecode; vazio em EOAs)."
+    difficulty: intermediate
+    tags: [evm, state]
+  - id: fc-eth-2
+    topicId: eth-solidity-foundry
+    front: Por que o Storage Packing economiza gas em Solidity?
+    back: "Cada slot de storage da EVM tem 32 bytes (256 bits) e operações SSTORE são caras. Agrupar variáveis menores (ex: uint128 + uint128 ou address + uint96) consecutivamente permite que compartilhem o mesmo slot."
+    difficulty: intermediate
+    tags: [solidity, gas]
+  - id: fc-eth-3
+    topicId: eth-erc-standards
+    front: Qual o papel do Paymaster no padrão ERC-4337 (Account Abstraction)?
+    back: O Paymaster é um contrato que pode patrocinar o gas de uma UserOperation (transações gasless) ou permitir que o usuário pague taxas em tokens ERC-20 (como USDC) em vez de ETH.
+    difficulty: intermediate
+    tags: [erc-4337, aa]
+  - id: fc-eth-4
+    topicId: eth-defi-primitives
+    front: O que é Impermanent Loss (Perda Impermanente) em um AMM?
+    back: É a diferença de valor entre manter os tokens em uma pool AMM (que rebalanceia automaticamente conforme arbitradores ajustam o preço) versus simplesmente segurá-los na carteira (HODL).
+    difficulty: intermediate
+    tags: [defi, amm]
+  - id: fc-eth-5
+    topicId: eth-l2-rollups
+    front: Qual a diferença central entre Optimistic Rollups e ZK Rollups?
+    back: "Optimistic Rollups assumem que os lotes são válidos por padrão e usam uma janela de desafio (~7 dias) com Fraud Proofs.\nZK Rollups anexam uma Validity Proof criptográfica a cada lote, garantindo finalidade rápida na L1."
+    difficulty: intermediate
+    tags: [rollups, l2]

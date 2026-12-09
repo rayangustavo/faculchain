@@ -1,0 +1,50 @@
+name: Sugerir Recurso (Curso, Livro, Paper ou Projeto)
+description: Indique um material gratuito ou canônico de alta qualidade para o FaculChain
+title: "[Recurso] "
+labels: ["content", "resource"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Categoria
+      options:
+        - Curso Gratuito
+        - Livro
+        - Paper / Whitepaper
+        - Projeto Prático (Lab)
+        - Recurso de um Tópico Específico
+    validations:
+      required: true
+  - type: dropdown
+    id: track
+    attributes:
+      label: Trilha relacionada
+      options:
+        - 1. Fundamentos & Criptografia
+        - 2. Bitcoin & Protocolo Base
+        - 3. Ethereum & Ecossistema EVM
+        - 4. Segurança, Auditoria & ZK
+        - 5. Outras Chains (Multichain)
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Título do recurso
+      placeholder: "Ex: Mastering Bitcoin (3ª Edição)"
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Link oficial
+      placeholder: "https://..."
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Por que esse recurso deveria estar no FaculChain?
+      description: Explique brevemente o valor técnico/didático deste material.
+    validations:
+      required: true

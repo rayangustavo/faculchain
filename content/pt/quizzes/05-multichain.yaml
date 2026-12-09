@@ -1,0 +1,46 @@
+id: multichain-quiz
+roadmapSlug: multichain
+title: Quiz — Outras Grandes Chains (Multichain)
+description: Compare trade-offs de engenharia entre Solana (SVM), Cosmos/IBC, Move (Sui/Aptos) e Polkadot.
+difficulty: intermediate
+questions:
+  - id: multi-q1
+    topicId: multi-solana
+    prompt: Como o runtime Sealevel da Solana consegue executar milhares de transações em paralelo com segurança?
+    options:
+      - Ignorando conflitos de estado e resolvendo depois
+      - Exigindo que cada transação declare explicitamente antecipadamente todas as Accounts que vai ler e escrever
+      - Executando apenas transferências simples sem smart contracts
+      - Usando Proof of Work paralelo
+    correctIndex: 1
+    explanation: Como cada transação declara seu read/write lock set de Accounts no cabeçalho, o runtime Sealevel agenda transações sem sobreposição de escrita em paralelo em múltiplos núcleos.
+  - id: multi-q2
+    topicId: multi-move
+    prompt: O que significa dizer que a linguagem Move (Sui/Aptos) adota "programação orientada a recursos" (resource-oriented)?
+    options:
+      - Ela só roda em servidores com muita RAM
+      - Ativos digitais são tipos lineares verificados pelo compilador que não podem ser duplicados ou descartados acidentalmente sem habilidades explícitas (`copy`, `drop`)
+      - Contratos são escritos em JSON
+      - Não existe conceito de ownership
+    correctIndex: 1
+    explanation: "O sistema de tipos lineares do Move trata ativos como recursos físicos: por padrão eles só podem ser movidos, evitando bugs clássicos de duplicação ou perda silenciosa."
+  - id: multi-q3
+    topicId: multi-cosmos-ibc
+    prompt: Como o protocolo IBC do ecossistema Cosmos verifica mensagens vindas de outra blockchain sem depender de uma multisig centralizada?
+    options:
+      - Por meio de um servidor central da Cosmos Foundation
+      - Usando Light Clients on-chain que verificam provas criptográficas de cabeçalhos e estado da chain de origem, transportadas por relayers permissionless
+      - Usando oráculos de preço
+      - Fazendo merge de todas as chains em um único bloco
+    correctIndex: 1
+    explanation: Relayers apenas transportam pacotes e provas Merkle; a verificação de segurança é feita por light clients rodando on-chain em cada blockchain participante.
+  - id: multi-q4
+    topicId: multi-polkadot
+    prompt: Como o Polkadot/Substrate realiza atualizações de protocolo (runtime upgrades) sem a necessidade de hard forks disruptivos?
+    options:
+      - Desligando a rede por 24 horas
+      - Armazenando a lógica de transição de estado compilada em WebAssembly (WASM) diretamente on-chain, atualizada via governança
+      - Exigindo que cada usuário recompile o cliente C++ manualmente
+      - Usando apenas Layer 2s externas
+    correctIndex: 1
+    explanation: No Substrate, o runtime WASM fica armazenado no próprio estado da chain; quando a governança aprova um novo blob WASM, todos os nós passam a executá-lo automaticamente.

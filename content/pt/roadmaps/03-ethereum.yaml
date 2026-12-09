@@ -1,0 +1,140 @@
+id: ethereum
+slug: ethereum
+order: 3
+title: Ethereum & Ecossistema EVM
+subtitle: Smart Contracts, arquitetura da EVM, Solidity/Foundry, DeFi e Rollups L2
+description: >-
+  Aprenda a construir e entender o computador mundial programável: da máquina
+  virtual EVM e modelo de gas até Solidity profissional com Foundry, padrões
+  ERC, protocolos DeFi e escalabilidade via Optimistic e ZK Rollups.
+accentColor: indigo
+estimatedHours: 65
+difficulty: intermediate
+prerequisites:
+  - fundamentals
+stages:
+  - id: evm-core
+    order: 1
+    title: Arquitetura da EVM e Contas
+    description: O que acontece por baixo dos panos quando uma transação executa no Ethereum.
+    topics:
+      - id: eth-accounts-evm
+        title: Contas (EOA vs Contrato), EVM, Opcodes e Gas
+        summary: >-
+          Entenda o modelo de contas, ciclo de vida de uma transação, memória,
+          calldata, storage slots e precificação EIP-1559.
+        estimatedMinutes: 120
+        prerequisites:
+          - merkle-trees
+        quizId: ethereum-quiz
+        subtopics:
+          - EOA vs Contract Account (nonce, balance, storageRoot, codeHash)
+          - Arquitetura da EVM (Stack de 256 bits, Memory, Storage, Calldata)
+          - Gas, Base Fee, Priority Fee e queima no EIP-1559
+          - Execution Layer vs Consensus Layer (Beacon Chain / PoS)
+        resources:
+          - title: "Ethereum.org — Ethereum Virtual Machine (EVM)"
+            url: https://ethereum.org/en/developers/docs/evm/
+            type: docs
+            language: en
+            free: true
+          - title: "EVM Codes — Referência interativa de Opcodes"
+            url: https://www.evm.codes/
+            type: tool
+            language: en
+            free: true
+      - id: eth-solidity-foundry
+        title: Solidity Moderno e Testes com Foundry
+        summary: >-
+          Escreva smart contracts limpos, otimizados em gas e testados em
+          profundidade utilizando o ecossistema Foundry (forge, cast, anvil).
+        estimatedMinutes: 180
+        prerequisites:
+          - eth-accounts-evm
+        quizId: ethereum-quiz
+        subtopics:
+          - Tipos, visibilidade, storage packing e ABI encoding
+          - Chamadas de baixo nível (call, delegatecall, staticcall)
+          - Proxies e padrões de upgrade (UUPS, Transparent, Diamond)
+          - Testes unitários, fork testing e deploy scripts com Foundry
+        resources:
+          - title: "Cyfrin Updraft — Foundry Fundamentals"
+            url: https://updraft.cyfrin.io/
+            type: course
+            language: en
+            free: true
+          - title: "Foundry Book (Documentação Oficial)"
+            url: https://book.getfoundry.sh/
+            type: docs
+            language: en
+            free: true
+  - id: standards-defi-l2
+    order: 2
+    title: Padrões ERC, DeFi e Layer 2s (Rollups)
+    description: Os blocos de Lego financeiros e a arquitetura modular de escalabilidade do Ethereum.
+    topics:
+      - id: eth-erc-standards
+        title: Padrões ERC (ERC-20, ERC-721, ERC-4626, ERC-4337)
+        summary: >-
+          Interfaces padronizadas que criam composabilidade entre carteiras,
+          exchanges, vaults de rendimento e Account Abstraction.
+        estimatedMinutes: 120
+        prerequisites:
+          - eth-solidity-foundry
+        quizId: ethereum-quiz
+        subtopics:
+          - ERC-20 (tokens fungíveis, allowance e EIP-2612 permit)
+          - ERC-721 e ERC-1155 (tokens não-fungíveis e semi-fungíveis)
+          - ERC-4626 (Tokenized Vaults no DeFi)
+          - ERC-4337 (Account Abstraction, UserOperations e Paymasters)
+        resources:
+          - title: "OpenZeppelin Contracts Docs"
+            url: https://docs.openzeppelin.com/contracts/
+            type: docs
+            language: en
+            free: true
+      - id: eth-defi-primitives
+        title: Primitivas DeFi (AMMs, Lending, Stablecoins e Oráculos)
+        summary: >-
+          A matemática e arquitetura dos protocolos que movimentam bilhões on-chain:
+          Uniswap, Aave, Maker/Sky e Chainlink.
+        estimatedMinutes: 150
+        prerequisites:
+          - eth-erc-standards
+        quizId: ethereum-quiz
+        subtopics:
+          - AMMs (x * y = k no Uniswap v2 e liquidez concentrada no v3)
+          - Protocolos de Lending (colateralização, fator de saúde e liquidações)
+          - Stablecoins (colateralizadas em fiat, cripto-colateralizadas e riscos)
+          - Oráculos de preço (TWAP vs redes descentralizadas como Chainlink)
+        resources:
+          - title: "Uniswap v2 Whitepaper"
+            url: https://uniswap.org/whitepaper.pdf
+            type: paper
+            language: en
+            free: true
+      - id: eth-l2-rollups
+        title: Layer 2s, Rollups (Optimistic & ZK) e Data Availability
+        summary: >-
+          Como Arbitrum, Optimism, Base, Starknet e zkSync escalam o Ethereum
+          herdando sua segurança via provas de fraude e provas de validade.
+        estimatedMinutes: 120
+        prerequisites:
+          - eth-accounts-evm
+        quizId: ethereum-quiz
+        subtopics:
+          - O Trilema da Blockchain e o roadmap rollup-centric do Ethereum
+          - Optimistic Rollups (Fault Proofs e janela de desafio de 7 dias)
+          - ZK Rollups (Validity Proofs e finalidade rápida)
+          - EIP-4844 (Blobs / Proto-Danksharding) e Data Availability
+        resources:
+          - title: "L2BEAT — Análise Técnica de Riscos das Layer 2s"
+            url: https://l2beat.com/
+            type: tool
+            language: en
+            free: true
+          - title: "Vitalik Buterin — An Incomplete Guide to Rollups"
+            url: https://vitalik.eth.limo/general/2021/01/05/rollup.html
+            type: article
+            language: en
+            free: true

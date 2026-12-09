@@ -1,0 +1,27 @@
+roadmapSlug: security-zk
+title: Segurança, Auditoria & ZK
+cards:
+  - id: fc-sec-1
+    topicId: sec-common-vulns
+    front: O que é Read-Only Reentrancy?
+    back: "Ocorre quando um contrato A faz uma chamada externa antes de atualizar seu estado, e durante o callback um terceiro contrato B lê uma função `view` do contrato A que retorna um valor temporariamente inconsistente (ex: preço de LP token inflado)."
+    difficulty: advanced
+    tags: [reentrancy, security]
+  - id: fc-sec-2
+    topicId: sec-common-vulns
+    front: Como funciona um Inflation Attack (First Depositor Attack) em cofres ERC-4626?
+    back: O atacante deposita 1 wei (recebe 1 share), envia uma grande doação direta de ativos ao contrato para inflar o preço da share, e faz com que o depósito da vítima arredonde para 0 shares, capturando os fundos.
+    difficulty: advanced
+    tags: [erc-4626, defi-security]
+  - id: fc-sec-3
+    topicId: sec-fuzzing-invariants
+    front: O que é uma Invariante em testes de smart contracts?
+    back: "É uma propriedade matemática que deve permanecer SEMPRE verdadeira independentemente da sequência de transações (ex: `soma(saldos) == totalSupply` ou `vaultAssets >= totalClaims`)."
+    difficulty: intermediate
+    tags: [foundry, invariants]
+  - id: fc-sec-4
+    topicId: zk-fundamentals
+    front: O que é a 'Witness' (testemunha) em um circuito Zero-Knowledge?
+    back: É o conjunto de entradas privadas (e valores intermediários dos fios do circuito) que apenas o provador conhece e que satisfazem todas as restrições (constraints) do circuito.
+    difficulty: intermediate
+    tags: [zk, circuits]

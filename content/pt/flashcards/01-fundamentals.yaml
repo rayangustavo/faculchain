@@ -1,0 +1,33 @@
+roadmapSlug: fundamentals
+title: Fundamentos & Criptografia
+cards:
+  - id: fc-fund-1
+    topicId: hash-functions
+    front: Quais são as 3 propriedades de segurança clássicas de uma função hash criptográfica?
+    back: "1) Resistência à pré-imagem (inviável achar x dado H(x));\n2) Resistência à segunda pré-imagem (dado x1, inviável achar x2 != x1 com H(x1)=H(x2));\n3) Resistência a colisões (inviável achar qualquer par x1 != x2 com mesmo hash)."
+    difficulty: beginner
+    tags: [hash, cryptography]
+  - id: fc-fund-2
+    topicId: asymmetric-cryptography
+    front: Qual a diferença entre BIP-32, BIP-39 e BIP-44 em carteiras HD?
+    back: "BIP-32 define derivação hierárquica de chaves (árvore a partir de uma master seed).\nBIP-39 define frases mnemônicas de 12/24 palavras.\nBIP-44 define o caminho padrão de derivação (m/44'/coin'/account'/change/index)."
+    difficulty: intermediate
+    tags: [wallets, ecdsa]
+  - id: fc-fund-3
+    topicId: merkle-trees
+    front: Por que um Light Client (SPV) consegue verificar se uma transação está em um bloco sem baixar todas as transações do bloco?
+    back: Porque basta baixar os cabeçalhos de bloco (contendo a Merkle Root) e receber uma Merkle Proof com O(log₂ N) hashes irmãos para recomputar e comparar a raiz.
+    difficulty: beginner
+    tags: [merkle, spv]
+  - id: fc-fund-4
+    topicId: consensus-mechanisms
+    front: Qual a diferença entre Safety e Liveness em sistemas distribuídos?
+    back: "Safety: nada de errado acontece (dois nós honestos nunca decidem blocos conflitantes).\nLiveness: algo bom eventualmente acontece (novas transações continuam sendo finalizadas)."
+    difficulty: intermediate
+    tags: [consensus, bft]
+  - id: fc-fund-5
+    topicId: p2p-networking
+    front: O que é a Mempool em uma rede blockchain?
+    back: É a área de memória local de cada nó que armazena transações válidas recebidas via gossip que ainda aguardam inclusão em um bloco por mineradores ou validadores.
+    difficulty: beginner
+    tags: [p2p, mempool]

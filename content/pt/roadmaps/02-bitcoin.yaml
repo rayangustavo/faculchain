@@ -1,0 +1,137 @@
+id: bitcoin
+slug: bitcoin
+order: 2
+title: Bitcoin & Protocolo Base
+subtitle: Do whitepaper de Satoshi ao modelo UTXO, Script, Taproot e Lightning Network
+description: >-
+  Domine a engenharia do protocolo mais resiliente do mundo: arquitetura UTXO,
+  validação de transações em Bitcoin Script, mineração PoW, atualizações SegWit
+  e Taproot, operação de Full Nodes e escalabilidade na Lightning Network.
+accentColor: orange
+estimatedHours: 45
+difficulty: intermediate
+prerequisites:
+  - fundamentals
+stages:
+  - id: bitcoin-core-protocol
+    order: 1
+    title: Modelo UTXO, Transações e Script
+    description: Como o Bitcoin representa valor e executa regras programáveis sem estado global mutável.
+    topics:
+      - id: btc-utxo-model
+        title: Modelo UTXO vs Modelo de Contas
+        summary: >-
+          Entenda como saídas não gastas (UTXOs) funcionam como moedas físicas
+          digitais, evitando nonce global e facilitando verificação paralela.
+        estimatedMinutes: 90
+        prerequisites:
+          - merkle-trees
+        quizId: bitcoin-quiz
+        subtopics:
+          - Inputs, Outputs, troco (change) e cálculo implícito de taxas
+          - UTXO Set e consumo de RAM em full nodes
+          - Privacidade e coin selection
+          - Comparação UTXO (Bitcoin) vs Account Model (Ethereum)
+        resources:
+          - title: "Learn Me a Bitcoin — Transactions & UTXO"
+            url: https://learnmeabitcoin.com/technical/transaction/
+            type: article
+            language: en
+            free: true
+          - title: "Bitcoin Whitepaper — Satoshi Nakamoto"
+            url: https://bitcoin.org/bitcoin.pdf
+            type: paper
+            language: en
+            free: true
+      - id: btc-script
+        title: Bitcoin Script, P2PKH, P2SH e Timelocks
+        summary: >-
+          A linguagem baseada em pilha (stack-based) e intencionalmente não
+          Turing-completa que protege cada satoshi na rede.
+        estimatedMinutes: 120
+        prerequisites:
+          - btc-utxo-model
+        quizId: bitcoin-quiz
+        subtopics:
+          - Execução em pilha (ScriptSig + ScriptPubKey)
+          - Tipos padrão (P2PKH, P2SH, Multisig m-of-n)
+          - Timelocks absolutos e relativos (nLockTime, CLTV, CSV)
+          - Por que Bitcoin Script não possui loops
+        resources:
+          - title: "Learn Me a Bitcoin — Script"
+            url: https://learnmeabitcoin.com/technical/script/
+            type: article
+            language: en
+            free: true
+          - title: "Mastering Bitcoin — Chapter on Transactions & Script"
+            url: https://github.com/bitcoinbook/bitcoinbook
+            type: book
+            language: en
+            free: true
+  - id: bitcoin-consensus-upgrades
+    order: 2
+    title: Mineração, SegWit, Taproot e Nodes
+    description: Segurança econômica, evolução via soft forks e soberania rodando seu próprio nó.
+    topics:
+      - id: btc-mining-pow
+        title: Mineração PoW, Ajuste de Dificuldade e Halving
+        summary: >-
+          Estrutura do cabeçalho de bloco, alvo de dificuldade a cada 2016
+          blocos, política monetária e incentivos de mineradores.
+        estimatedMinutes: 90
+        prerequisites:
+          - consensus-mechanisms
+          - btc-utxo-model
+        quizId: bitcoin-quiz
+        subtopics:
+          - Estrutura do Block Header (80 bytes) e Nonce / ExtraNonce
+          - Ajuste de dificuldade (2016 blocos / ~10 minutos)
+          - Transação Coinbase, subsídio de bloco e Halving
+          - Reorgs, blocos órfãos e resistência a ataques de 51%
+        resources:
+          - title: "Learn Me a Bitcoin — Mining"
+            url: https://learnmeabitcoin.com/technical/mining/
+            type: article
+            language: en
+            free: true
+      - id: btc-segwit-taproot
+        title: SegWit, Schnorr e Taproot (MAST)
+        summary: >-
+          As duas maiores atualizações modernas do Bitcoin: correção de
+          maleabilidade de transação, Witness discount, assinaturas Schnorr e
+          árvores de scripts privadas (MAST).
+        estimatedMinutes: 120
+        prerequisites:
+          - btc-script
+        quizId: bitcoin-quiz
+        subtopics:
+          - Maleabilidade de transações e separação do Witness (SegWit)
+          - Weight Units (WU) e vBytes (limite de 4M WU)
+          - Assinaturas Schnorr e agregação de chaves (MuSig2)
+          - "Taproot (P2TR): Key Path vs Script Path (MAST)"
+        resources:
+          - title: "Bitcoin Optech — Taproot"
+            url: https://bitcoinops.org/en/topics/taproot/
+            type: docs
+            language: en
+            free: true
+      - id: btc-lightning
+        title: Lightning Network (Canais de Pagamento & HTLCs)
+        summary: >-
+          Escalabilidade em camada 2 para pagamentos instantâneos e de baixíssimo
+          custo usando canais bidirecionais, HTLCs e roteamento Onion.
+        estimatedMinutes: 120
+        prerequisites:
+          - btc-segwit-taproot
+        quizId: bitcoin-quiz
+        subtopics:
+          - Canais de pagamento bidirecionais e transações de compromisso
+          - Mecanismo de punição (LN-Penalty) e Watchtowers
+          - Roteamento multi-hop com HTLCs (Hash Time-Locked Contracts)
+          - Gestão de liquidez (inbound/outbound) e BOLTs
+        resources:
+          - title: "Mastering the Lightning Network (Open Book)"
+            url: https://github.com/lnbook/lnbook
+            type: book
+            language: en
+            free: true

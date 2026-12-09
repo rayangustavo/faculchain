@@ -1,0 +1,82 @@
+items:
+  - id: bitcoin-whitepaper
+    title: "Bitcoin: A Peer-to-Peer Electronic Cash System"
+    authors: Satoshi Nakamoto
+    year: 2008
+    url: https://bitcoin.org/bitcoin.pdf
+    summary: O paper de 9 páginas que inaugurou o campo, combinando Proof of Work, cadeias de hashes e incentivos econômicos para resolver o gasto duplo sem autoridade central.
+    track: bitcoin
+    difficulty: beginner
+    language: en
+  - id: lightning-whitepaper
+    title: "The Bitcoin Lightning Network: Scalable Off-Chain Instant Payments"
+    authors: Joseph Poon & Thaddeus Dryja
+    year: 2016
+    url: https://lightning.network/lightning-network-paper.pdf
+    summary: Propõe canais de pagamento bidirecionais com transações de compromisso e HTLCs para escalar pagamentos em Bitcoin fora da camada base.
+    track: bitcoin
+    difficulty: intermediate
+    language: en
+  - id: ethereum-whitepaper
+    title: "Ethereum: A Next-Generation Smart Contract and Decentralized Application Platform"
+    authors: Vitalik Buterin
+    year: 2014
+    url: https://ethereum.org/en/whitepaper/
+    summary: Apresenta a visão de uma blockchain de propósito geral com máquina virtual Turing-completa e estado global programável.
+    track: ethereum
+    difficulty: beginner
+    language: en
+  - id: ethereum-yellowpaper
+    title: "Ethereum: A Secure Decentralised Generalised Transaction Ledger (Yellow Paper)"
+    authors: Gavin Wood
+    year: 2014
+    url: https://ethereum.github.io/yellowpaper/paper.pdf
+    summary: Especificação matemática formal da EVM, transição de estado, opcodes, gas e Modified Merkle Patricia Trie.
+    track: ethereum
+    difficulty: advanced
+    language: en
+  - id: uniswap-v2-paper
+    title: "Uniswap v2 Core"
+    authors: Hayden Adams, Noah Zinsmeister & Dan Robinson
+    year: 2020
+    url: https://uniswap.org/whitepaper.pdf
+    summary: Detalha o design minimalista de AMMs de produto constante (x * y = k), Flash Swaps e oráculos TWAP resistentes à manipulação.
+    track: ethereum
+    difficulty: intermediate
+    language: en
+  - id: flash-boys-2
+    title: "Flash Boys 2.0: Frontrunning in Decentralized Exchanges, Miner Extractable Value, and Consensus Instability"
+    authors: Philip Daian et al.
+    year: 2019
+    url: https://arxiv.org/abs/1904.05234
+    summary: Paper seminal que definiu formalmente o conceito de MEV (Maximal Extractable Value) e seus impactos na segurança do consenso.
+    track: security-zk
+    difficulty: advanced
+    language: en
+  - id: pbft-paper
+    title: "Practical Byzantine Fault Tolerance (PBFT)"
+    authors: Miguel Castro & Barbara Liskov
+    year: 1999
+    url: https://pmg.csail.mit.edu/papers/osdi99.pdf
+    summary: Base teórica dos consensos BFT modernos (como CometBFT/Tendermint) usados em blockchains com finalidade determinística.
+    track: fundamentals
+    difficulty: advanced
+    language: en
+  - id: solana-whitepaper
+    title: "Solana: A new architecture for a high performance blockchain"
+    authors: Anatoly Yakovenko
+    year: 2018
+    url: https://solana.com/solana-whitepaper.pdf
+    summary: Introduz Proof of History (relógio criptográfico verificável) para reduzir overhead de coordenação temporal entre validadores.
+    track: multichain
+    difficulty: intermediate
+    language: en
+  - id: celestia-lazyledger
+    title: "LazyLedger: A Distributed Data Availability Ledger With Client-Side Smart Contracts"
+    authors: Mustafa Al-Bassam
+    year: 2019
+    url: https://arxiv.org/abs/1905.09274
+    summary: Inaugura a tese de blockchains modulares separando consenso e Data Availability Sampling (DAS) da camada de execução.
+    track: multichain
+    difficulty: advanced
+    language: en

@@ -1,0 +1,56 @@
+id: ethereum-quiz
+roadmapSlug: ethereum
+title: Quiz — Ethereum & Ecossistema EVM
+description: Avalie seu conhecimento sobre EVM, EIP-1559, Solidity/Foundry, padrões ERC, DeFi e Rollups Layer 2.
+difficulty: intermediate
+questions:
+  - id: eth-q1
+    topicId: eth-accounts-evm
+    prompt: No EIP-1559, o que acontece com a Base Fee paga em cada transação no Ethereum?
+    options:
+      - Vai 100% para o validador que propôs o bloco
+      - É queimada (removida de circulação), enquanto a Priority Fee (tip) vai para o validador
+      - É enviada para a Ethereum Foundation
+      - É devolvida ao remetente após 2 epochs
+    correctIndex: 1
+    explanation: A Base Fee é queimada para evitar que validadores manipulem taxas com transações artificiais; apenas a Priority Fee (gorjeta) incentiva a inclusão.
+  - id: eth-q2
+    topicId: eth-solidity-foundry
+    prompt: Qual é a diferença fundamental entre `call` e `delegatecall` na EVM?
+    options:
+      - "`delegatecall` não pode enviar dados"
+      - "`delegatecall` executa o código do contrato alvo no contexto de storage, `msg.sender` e `msg.value` do contrato chamador"
+      - "`call` é usado apenas para leitura (view)"
+      - "`delegatecall` não consome gas"
+    correctIndex: 1
+    explanation: "`delegatecall` preserva o contexto (storage e msg.sender) do contrato chamador, sendo a base de todos os padrões de Proxy atualizáveis no Ethereum."
+  - id: eth-q3
+    topicId: eth-erc-standards
+    prompt: Qual padrão ERC padroniza Tokenized Vaults (cofres de rendimento com shares/assets) amplamente usados em DeFi?
+    options:
+      - ERC-20
+      - ERC-721
+      - ERC-4626
+      - ERC-4337
+    correctIndex: 2
+    explanation: O ERC-4626 padroniza interfaces de cofres (deposit, withdraw, mint, redeem, convertToShares), reduzindo bugs de integração em protocolos de yield.
+  - id: eth-q4
+    topicId: eth-defi-primitives
+    prompt: Em um AMM de produto constante (x * y = k, como Uniswap v2), o que acontece quando alguém compra grandes quantidades do token X da pool?
+    options:
+      - O preço do token X cai linearmente
+      - A reserva de X diminui, a de Y aumenta e o preço marginal de X sobe (gerando price impact/slippage)
+      - O valor de k diminui a cada swap
+      - A pool trava automaticamente até um oráculo atualizar o preço
+    correctIndex: 1
+    explanation: Para manter x * y = k constante (ignorando taxas que aumentam k), retirar X exige depositar proporcionalmente mais Y, elevando o preço de X.
+  - id: eth-q5
+    topicId: eth-l2-rollups
+    prompt: Qual foi o principal benefício do EIP-4844 (Proto-Danksharding / Blobs) para os Rollups no Ethereum?
+    options:
+      - Aumentou o tamanho máximo dos contratos Solidity para 100 KB
+      - Criou um mercado de taxas separado e dados temporários (blobs) muito mais baratos para Data Availability de Layer 2s
+      - Substituiu Optimistic Rollups por Proof of Work
+      - Eliminou a necessidade de sequencers
+    correctIndex: 1
+    explanation: Blobs oferecem espaço de dados temporário (~18 dias) com precificação independente do mercado de gas de execução L1, reduzindo drasticamente o custo de postar batches de Rollups.

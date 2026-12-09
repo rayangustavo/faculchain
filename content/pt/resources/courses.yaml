@@ -1,0 +1,81 @@
+items:
+  - id: mit-blockchain-money
+    title: MIT 15.S12 — Blockchain and Money
+    provider: MIT OpenCourseWare
+    url: https://ocw.mit.edu/courses/15-s12-blockchain-and-money-fall-2018/
+    description: Curso completo do MIT cobrindo fundamentos criptográficos, economia do Bitcoin, arquitetura de redes e casos de uso financeiros.
+    track: fundamentals
+    difficulty: beginner
+    language: en
+    free: true
+    estimatedHours: 24
+  - id: stanford-cs251
+    title: Stanford CS251 — Cryptocurrencies and Blockchain Technologies
+    provider: Stanford University (Dan Boneh)
+    url: https://cs251.stanford.edu/
+    description: "Referência acadêmica mundial ministrada por Dan Boneh: consenso, Bitcoin, Ethereum, DeFi, provas ZK e pontes cross-chain."
+    track: fundamentals
+    difficulty: intermediate
+    language: en
+    free: true
+    estimatedHours: 30
+  - id: learn-me-a-bitcoin
+    title: Learn Me a Bitcoin (Guia Técnico Interativo)
+    provider: Greg Walker
+    url: https://learnmeabitcoin.com/
+    description: Melhor recurso visual e técnico da internet para entender Bitcoin de baixo nível — UTXOs, transações cruas, Script, Merkle trees e mineração.
+    track: bitcoin
+    difficulty: beginner
+    language: en
+    free: true
+    estimatedHours: 20
+  - id: chaincode-boss
+    title: Chaincode Labs — Bitcoin & Lightning Seminars
+    provider: Chaincode Labs
+    url: https://learning.chaincode.com/
+    description: Currículo técnico de protocolo Bitcoin e Lightning Network usado para formar desenvolvedores do Bitcoin Core.
+    track: bitcoin
+    difficulty: advanced
+    language: en
+    free: true
+    estimatedHours: 35
+  - id: cyfrin-updraft
+    title: Cyfrin Updraft — Solidity, Foundry & Smart Contract Security
+    provider: Cyfrin (Patrick Collins)
+    url: https://updraft.cyfrin.io/
+    description: Plataforma gratuita mais completa para sair do zero em Solidity/Foundry até auditoria avançada, fuzzing e segurança DeFi.
+    track: ethereum
+    difficulty: beginner
+    language: en
+    free: true
+    estimatedHours: 60
+  - id: speedrun-ethereum
+    title: SpeedRunEthereum
+    provider: BuidlGuidl
+    url: https://speedrunethereum.com/
+    description: Desafios práticos mão na massa para construir DEX, Staking, Token Vendor e Dice Game diretamente no ecossistema Ethereum.
+    track: ethereum
+    difficulty: intermediate
+    language: en
+    free: true
+    estimatedHours: 25
+  - id: rareskills-zk
+    title: RareSkills — Zero Knowledge Book & Tutorials
+    provider: RareSkills
+    url: https://www.rareskills.io/zk-book
+    description: Introdução rigorosa e didática à matemática e prática de zk-SNARKs, R1CS, QAP e circuitos Circom.
+    track: security-zk
+    difficulty: advanced
+    language: en
+    free: true
+    estimatedHours: 30
+  - id: solana-bootcamp
+    title: Solana Developer Bootcamp & Core Docs
+    provider: Solana Foundation
+    url: https://solana.com/developers/courses
+    description: Trilha oficial gratuita cobrindo Accounts, PDAs, CPI, Anchor Framework em Rust e arquitetura da SVM.
+    track: multichain
+    difficulty: intermediate
+    language: en
+    free: true
+    estimatedHours: 25

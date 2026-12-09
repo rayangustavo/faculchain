@@ -1,0 +1,66 @@
+items:
+  - id: lab-mini-blockchain
+    title: Construir uma Mini-Blockchain com PoW e Merkle Tree do Zero
+    description: Implemente em TypeScript, Python ou Rust uma cadeia de blocos com Proof of Work ajustável, assinaturas ECDSA e verificação de Merkle Proofs.
+    track: fundamentals
+    difficulty: beginner
+    stack: [TypeScript, Python, Rust]
+    objectives:
+      - Implementar estrutura de Bloco com hash SHA-256 e dificuldade configurável
+      - Construir uma Merkle Tree e gerar/verificar Merkle Proofs O(log N)
+      - Assinar e validar transações com pares de chaves secp256k1
+  - id: lab-bitcoin-tx-parser
+    title: Parser de Transações Cruas (Raw TX) do Bitcoin
+    description: Decodifique manualmente bytes reais de transações Legacy e SegWit da mainnet do Bitcoin, extraindo inputs, outputs, scripts e calculando TXID/WTXID.
+    track: bitcoin
+    difficulty: intermediate
+    stack: [Python, Rust, Bitcoin Core RPC]
+    objectives:
+      - Ler formatos VarInt, Little-Endian e estrutura de inputs/outputs
+      - Separar dados de Witness (SegWit) para calcular TXID vs WTXID
+      - Calcular peso (Weight Units) e taxa em sat/vB
+    referenceUrl: https://learnmeabitcoin.com/technical/transaction/
+  - id: lab-foundry-amm
+    title: DEX Minimalista (AMM x * y = k) com Invariant Tests no Foundry
+    description: Escreva do zero um contrato de pool de liquidez ERC-20 com mint, burn, swap e prove com testes de invariantes no Foundry que k nunca diminui.
+    track: ethereum
+    difficulty: intermediate
+    stack: [Solidity, Foundry, ERC-20]
+    objectives:
+      - Implementar swap com taxa de 0.3% e proteção contra slippage
+      - Escrever testes unitários e Stateful Invariant Tests em Forge
+      - Otimizar consumo de gas e comparar snapshots via `forge snapshot`
+    referenceUrl: https://book.getfoundry.sh/
+  - id: lab-ctf-audit
+    title: Resolver 10 Desafios de Segurança (Ethernaut + Damn Vulnerable DeFi)
+    description: Pratique mentalidade ofensiva e defensiva explorando reentrancy, flash loans, manipulação de oráculos e bugs de proxy em ambientes controlados.
+    track: security-zk
+    difficulty: advanced
+    stack: [Solidity, Foundry, Slither]
+    objectives:
+      - Explorar cada desafio escrevendo PoCs reproduzíveis em Foundry
+      - Documentar causa-raiz, impacto e correção em formato de relatório de auditoria
+      - Automatizar checagens com Slither ou Aderyn
+    referenceUrl: https://www.damnvulnerabledefi.xyz/
+  - id: lab-zk-sudoku
+    title: Verificador de Prova Zero-Knowledge com Noir
+    description: Crie um circuito em Noir que prova que você conhece uma solução válida (ou pertence a uma Merkle allowlist) sem revelar o segredo, e verifique on-chain na EVM.
+    track: security-zk
+    difficulty: advanced
+    stack: [Noir, Solidity, Foundry]
+    objectives:
+      - Escrever circuito com constraints determinísticas em Noir
+      - Gerar prova local e contrato verificador Solidity
+      - Validar a prova em um teste Foundry
+    referenceUrl: https://noir-lang.org/docs/
+  - id: lab-solana-escrow
+    title: Programa de Escrow com PDAs na Solana (Anchor)
+    description: Construa um contrato de troca atômica (Escrow) usando Accounts, Program Derived Addresses (PDAs) e CPI para o SPL Token Program.
+    track: multichain
+    difficulty: intermediate
+    stack: [Rust, Anchor, Solana CLI]
+    objectives:
+      - Modelar contas de estado e derivar PDAs determinísticas
+      - Executar transferências via Cross-Program Invocation (CPI) com `invoke_signed`
+      - Garantir fechamento de contas e reembolso de Rent
+    referenceUrl: https://www.anchor-lang.com/docs

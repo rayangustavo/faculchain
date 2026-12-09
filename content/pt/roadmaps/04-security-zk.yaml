@@ -1,0 +1,98 @@
+id: security-zk
+slug: security-zk
+order: 4
+title: Segurança, Auditoria & ZK
+subtitle: Como pensar como um auditor de smart contracts e dominar Zero-Knowledge Proofs
+description: >-
+  Em blockchain, código imutável guarda valor real e adversários operam 24/7.
+  Estude vulnerabilidades clássicas, fuzzing, invariantes, metodologia de
+  auditoria e os fundamentos práticos de provas de conhecimento zero (SNARKs/STARKs).
+accentColor: emerald
+estimatedHours: 50
+difficulty: advanced
+prerequisites:
+  - bitcoin
+  - ethereum
+stages:
+  - id: smart-contract-security
+    order: 1
+    title: Segurança e Auditoria de Smart Contracts
+    description: Ataques reais, defesa em profundidade e verificação automatizada.
+    topics:
+      - id: sec-common-vulns
+        title: Vulnerabilidades Clássicas (Reentrancy, Oráculos, Flash Loans)
+        summary: >-
+          Análise dos vetores de ataque mais frequentes em contratos EVM e como
+          preveni-los por design (CEI, proteções contra manipulação de preço).
+        estimatedMinutes: 150
+        prerequisites:
+          - eth-defi-primitives
+        quizId: security-zk-quiz
+        subtopics:
+          - Reentrancy (single-function, cross-function e read-only) e padrão CEI
+          - Flash Loans e manipulação de oráculos spot (AMM spot price)
+          - Falhas de controle de acesso, assinaturas reutilizáveis (replay) e front-running
+          - Erros de arredondamento, inflation attacks em ERC-4626 e DoS
+        resources:
+          - title: "Ethernaut (OpenZeppelin CTF)"
+            url: https://ethernaut.openzeppelin.com/
+            type: tool
+            language: en
+            free: true
+          - title: "Damn Vulnerable DeFi"
+            url: https://www.damnvulnerabledefi.xyz/
+            type: tool
+            language: en
+            free: true
+      - id: sec-fuzzing-invariants
+        title: Fuzzing, Invariant Testing e Metodologia de Auditoria
+        summary: >-
+          Vá além de testes unitários: defina invariantes matemáticas do
+          protocolo e deixe fuzzers encontrarem sequências de transações que
+          quebram o sistema.
+        estimatedMinutes: 120
+        prerequisites:
+          - sec-common-vulns
+        quizId: security-zk-quiz
+        subtopics:
+          - Stateless Fuzzing vs Stateful Invariant Testing no Foundry
+          - Análise estática (Slither, Aderyn) e análise simbólica (Halmos)
+          - Como ler um codebase desconhecido e mapear superfícies de ataque
+          - Post-mortems de hacks históricos (The DAO, Euler, Nomad)
+        resources:
+          - title: "Cyfrin Updraft — Smart Contract Security & Auditing"
+            url: https://updraft.cyfrin.io/
+            type: course
+            language: en
+            free: true
+  - id: zero-knowledge
+    order: 2
+    title: Zero-Knowledge Proofs (ZK)
+    description: Provar que uma computação foi executada corretamente sem revelar os dados privados.
+    topics:
+      - id: zk-fundamentals
+        title: Fundamentos de ZK, Circuitos, SNARKs e STARKs
+        summary: >-
+          Entenda completude, solidez, conhecimento zero, aritmetização (R1CS /
+          PLONKish), trusted setup e as diferenças práticas entre SNARKs e STARKs.
+        estimatedMinutes: 150
+        prerequisites:
+          - asymmetric-cryptography
+          - eth-l2-rollups
+        quizId: security-zk-quiz
+        subtopics:
+          - Propriedades de ZK (Completeness, Soundness, Zero-Knowledge)
+          - Circuitos aritméticos, constraints e testemunhas (witness)
+          - zk-SNARKs (Groth16, PLONK) vs zk-STARKs (transparência e pós-quântico)
+          - Escrevendo seu primeiro circuito com Noir ou Circom
+        resources:
+          - title: "Noir Language Documentation (Aztec)"
+            url: https://noir-lang.org/docs/
+            type: docs
+            language: en
+            free: true
+          - title: "ZK Whiteboard Sessions (ZK Hack)"
+            url: https://zkhack.dev/whiteboard/
+            type: video
+            language: en
+            free: true

@@ -1,0 +1,56 @@
+id: bitcoin-quiz
+roadmapSlug: bitcoin
+title: Quiz — Bitcoin & Protocolo Base
+description: Teste seu conhecimento sobre UTXO, Bitcoin Script, Mineração PoW, SegWit, Taproot e Lightning Network.
+difficulty: intermediate
+questions:
+  - id: btc-q1
+    topicId: btc-utxo-model
+    prompt: Como a taxa (fee) de uma transação Bitcoin é determinada no protocolo?
+    options:
+      - Existe um campo explícito 'fee' no cabeçalho da transação
+      - É a diferença entre a soma dos valores dos inputs e a soma dos valores dos outputs
+      - É fixa em 1000 satoshis por transação
+      - É calculada apenas pelo número de assinaturas Schnorr
+    correctIndex: 1
+    explanation: No modelo UTXO do Bitcoin, não existe campo explícito de taxa; qualquer satoshi presente nos inputs que não for direcionado a um output vai para o minerador como taxa.
+  - id: btc-q2
+    topicId: btc-script
+    prompt: Por que a linguagem Bitcoin Script foi projetada intencionalmente SEM loops (não Turing-completa)?
+    options:
+      - Porque não era possível implementar loops em C++ em 2009
+      - Para evitar loops infinitos e ataques de negação de serviço (DoS) nos nós validadores sem precisar de um sistema de Gas
+      - Porque ela só funciona na Lightning Network
+      - Para impedir transações multisig
+    correctIndex: 1
+    explanation: Sem loops, o tempo máximo de execução de qualquer Script é previsível e limitado, protegendo todos os full nodes contra travamentos durante a validação.
+  - id: btc-q3
+    topicId: btc-mining-pow
+    prompt: A cada quantos blocos a rede Bitcoin recalcula automaticamente a dificuldade da mineração?
+    options:
+      - A cada bloco
+      - A cada 144 blocos (~1 dia)
+      - A cada 2016 blocos (~2 semanas)
+      - A cada 210.000 blocos (~4 anos)
+    correctIndex: 2
+    explanation: A dificuldade é ajustada a cada 2016 blocos buscando manter o intervalo médio de 10 minutos por bloco (210.000 blocos é o intervalo do Halving).
+  - id: btc-q4
+    topicId: btc-segwit-taproot
+    prompt: Qual problema crítico o SegWit (BIP-141) resolveu ao mover os dados de assinatura (witness) para fora do cálculo do TXID?
+    options:
+      - O limite de 21 milhões de BTC
+      - A maleabilidade de transações (transaction malleability), destravando protocolos L2 como a Lightning Network
+      - A necessidade de rodar Proof of Work
+      - A substituição de SHA-256 por Keccak-256
+    correctIndex: 1
+    explanation: Antes do SegWit, terceiros podiam alterar a assinatura sem invalidar a transação, mudando seu TXID e quebrando cadeias de transações não confirmadas essenciais para a Lightning.
+  - id: btc-q5
+    topicId: btc-lightning
+    prompt: Na Lightning Network, qual primitiva criptográfica permite rotear pagamentos multi-hop de forma atômica (ou o pagamento chega completo ou é revertido)?
+    options:
+      - ERC-20 Allowance
+      - HTLC (Hash Time-Locked Contract)
+      - Merkle Patricia Trie
+      - Proof of Stake Slashing
+    correctIndex: 1
+    explanation: HTLCs travam fundos exigindo a pré-imagem de um hash (provando recebimento) antes de um timelock expirar, garantindo atomicidade entre múltiplos saltos.

@@ -1,0 +1,27 @@
+roadmapSlug: multichain
+title: Outras Grandes Chains (Multichain)
+cards:
+  - id: fc-multi-1
+    topicId: multi-solana
+    front: O que é um PDA (Program Derived Address) na Solana?
+    back: É um endereço determinístico derivado de seeds + programId que fica FORA da curva Ed25519 (não possui chave privada); apenas o programa dono pode 'assinar' por ele via CPI (`invoke_signed`).
+    difficulty: intermediate
+    tags: [solana, pda]
+  - id: fc-multi-2
+    topicId: multi-move
+    front: Quais são as 4 abilities (habilidades) de tipos na linguagem Move?
+    back: "`copy` (pode ser copiado), `drop` (pode ser descartado ao sair de escopo), `store` (pode ser armazenado dentro de outro struct no storage global) e `key` (pode atuar como chave de objeto/recurso no storage global)."
+    difficulty: intermediate
+    tags: [move, sui, aptos]
+  - id: fc-multi-3
+    topicId: multi-cosmos-ibc
+    front: O que é a interface ABCI no Cosmos SDK / CometBFT?
+    back: "Application BlockChain Interface — separa o motor de consenso e rede (CometBFT) da máquina de estados da aplicação (Cosmos SDK), permitindo escrever a lógica em qualquer linguagem."
+    difficulty: intermediate
+    tags: [cosmos, cometbft]
+  - id: fc-multi-4
+    topicId: multi-polkadot
+    front: No Polkadot, qual a diferença entre BABE e GRANDPA?
+    back: "BABE produz blocos rapidamente (finalidade probabilística, foco em liveness), enquanto GRANDPA finaliza cadeias inteiras de blocos de forma determinística (finalidade BFT, foco em safety)."
+    difficulty: advanced
+    tags: [polkadot, consensus]

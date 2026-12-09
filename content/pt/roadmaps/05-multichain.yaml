@@ -1,0 +1,108 @@
+id: multichain
+slug: multichain
+order: 5
+title: Outras Grandes Chains (Multichain)
+subtitle: Arquitetura comparada de Solana, Cosmos/IBC, Move (Sui/Aptos) e Polkadot
+description: >-
+  Um engenheiro blockchain completo entende trade-offs arquiteturais além de
+  Bitcoin e EVM. Compare execução paralela na Solana, soberania de appchains no
+  Cosmos, programação orientada a recursos em Move e segurança compartilhada no Polkadot.
+accentColor: sky
+estimatedHours: 40
+difficulty: intermediate
+prerequisites:
+  - fundamentals
+  - ethereum
+stages:
+  - id: alt-vm-architectures
+    order: 1
+    title: Novas Máquinas Virtuais e Execução Paralela
+    description: Como Solana e o ecossistema Move repensaram o estado para maximizar throughput.
+    topics:
+      - id: multi-solana
+        title: Solana (Account Model, Sealevel, Proof of History e Anchor)
+        summary: >-
+          Entenda por que a Solana separa código (programas stateless) de dados
+          (accounts) para habilitar execução paralela de transações na SVM.
+        estimatedMinutes: 150
+        prerequisites:
+          - eth-accounts-evm
+        quizId: multichain-quiz
+        subtopics:
+          - Modelo de Accounts, Rent e PDAs (Program Derived Addresses)
+          - Proof of History (PoH) e Tower BFT
+          - "Sealevel: paralelismo declarando contas de leitura/escrita antecipadamente"
+          - Desenvolvimento de programas em Rust com framework Anchor
+        resources:
+          - title: "Solana Official Docs — Core Concepts"
+            url: https://solana.com/docs/core/accounts
+            type: docs
+            language: en
+            free: true
+          - title: "Anchor Framework Book"
+            url: https://www.anchor-lang.com/docs
+            type: docs
+            language: en
+            free: true
+      - id: multi-move
+        title: Ecossistema Move (Sui e Aptos — Programação Orientada a Recursos)
+        summary: >-
+          Como a linguagem Move trata ativos digitais como recursos lineares
+          verificados pelo compilador, evitando classes inteiras de bugs.
+        estimatedMinutes: 100
+        prerequisites:
+          - eth-solidity-foundry
+        quizId: multichain-quiz
+        subtopics:
+          - Recursos lineares (copy, drop, store, key abilities)
+          - Modelo centrado em objetos na Sui e transações sem consenso total (fast path)
+          - Comparação Move vs Solidity vs Rust/Anchor
+        resources:
+          - title: "The Move Book (Sui)"
+            url: https://move-book.com/
+            type: book
+            language: en
+            free: true
+  - id: interoperability-appchains
+    order: 2
+    title: Appchains e Interoperabilidade
+    description: Redes modulares, soberania de aplicação e comunicação trust-minimized entre chains.
+    topics:
+      - id: multi-cosmos-ibc
+        title: Cosmos SDK, CometBFT e IBC (Inter-Blockchain Communication)
+        summary: >-
+          A visão de "Internet das Blockchains": criar blockchains soberanas
+          especializadas que se comunicam via light clients no protocolo IBC.
+        estimatedMinutes: 120
+        prerequisites:
+          - consensus-mechanisms
+        quizId: multichain-quiz
+        subtopics:
+          - Consenso CometBFT (Tendermint) e finalidade instantânea em 1 bloco
+          - Arquitetura modular do Cosmos SDK (ABCI)
+          - "Protocolo IBC: light clients, relayers e segurança cross-chain"
+        resources:
+          - title: "Cosmos SDK Documentation"
+            url: https://docs.cosmos.network/
+            type: docs
+            language: en
+            free: true
+      - id: multi-polkadot
+        title: Polkadot, Substrate e Segurança Compartilhada
+        summary: >-
+          Entenda o modelo de Relay Chain, Parachains, runtime upgrades sem
+          hard forks em WebAssembly e comunicação XCM.
+        estimatedMinutes: 90
+        prerequisites:
+          - consensus-mechanisms
+        quizId: multichain-quiz
+        subtopics:
+          - Relay Chain, Parachains e consenso híbrido (BABE + GRANDPA)
+          - Framework Substrate e runtimes compilados para WASM
+          - XCM (Cross-Consensus Messaging)
+        resources:
+          - title: "Polkadot Wiki"
+            url: https://wiki.polkadot.network/
+            type: docs
+            language: en
+            free: true

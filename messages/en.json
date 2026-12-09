@@ -1,0 +1,184 @@
+{
+  "metadata": {
+    "title": "FaculChain — Free Blockchain Engineering Roadmaps",
+    "description": "Free, open-source Blockchain Engineering curriculum focused on Bitcoin, Ethereum/EVM, Security, ZK, and other major networks. With quizzes, flashcards, and curated resources."
+  },
+  "nav": {
+    "roadmaps": "Roadmaps",
+    "quizzes": "Quizzes",
+    "flashcards": "Flashcards",
+    "library": "Library",
+    "courses": "Courses",
+    "books": "Books",
+    "papers": "Papers",
+    "projects": "Projects",
+    "progress": "Progress",
+    "about": "About",
+    "changelog": "Changelog",
+    "searchPlaceholder": "Search topics, papers, books..."
+  },
+  "common": {
+    "openSource": "Open Source • Build in Public",
+    "contributeGithub": "Contribute on GitHub",
+    "suggestResource": "Suggest resource on GitHub",
+    "editOnGithub": "Edit this content on GitHub",
+    "fallbackBanner": "This content is currently in Portuguese. Help translate it to English by opening a PR on GitHub!",
+    "helpTranslate": "Help translate",
+    "hours": "h est.",
+    "minutes": "min",
+    "topics": "topics",
+    "stages": "stages",
+    "prerequisites": "Prerequisites",
+    "none": "None",
+    "all": "All",
+    "search": "Search...",
+    "resetFilters": "Reset filters",
+    "emptyResults": "No items matched your current filters.",
+    "difficulty": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    },
+    "status": {
+      "not_started": "Not started",
+      "in_progress": "In progress",
+      "completed": "Completed"
+    },
+    "resourceTypes": {
+      "docs": "Docs",
+      "video": "Video",
+      "article": "Article",
+      "paper": "Paper",
+      "course": "Course",
+      "book": "Book",
+      "tool": "Tool"
+    }
+  },
+  "home": {
+    "badge": "Open Blockchain Engineering Curriculum",
+    "heroTitle": "Learn Blockchain with university-grade rigor, 100% free.",
+    "heroSubtitle": "Interactive roadmaps, technical quizzes, spaced-repetition flashcards, and curated papers, books, courses, and projects — focused deeply on Bitcoin, Ethereum/EVM, and major protocols.",
+    "ctaStart": "Explore Roadmaps",
+    "ctaAbout": "How it works",
+    "tracksTitle": "The Curriculum (5 Tracks)",
+    "tracksSubtitle": "Follow the prerequisite order or jump straight into the protocol you want to master.",
+    "viewTrack": "Open track",
+    "featuresTitle": "Built for real long-term retention",
+    "features": {
+      "roadmapsTitle": "Interactive Roadmaps",
+      "roadmapsDesc": "Connected stages with clear prerequisites, subtopic checklists, and noise-free curated links.",
+      "quizzesTitle": "Technical Quizzes",
+      "quizzesDesc": "Validate your understanding with practical questions and detailed explanations.",
+      "flashcardsTitle": "SM-2 Flashcards",
+      "flashcardsDesc": "Spaced repetition right in your browser to lock in cryptography, opcodes, consensus, and security.",
+      "libraryTitle": "Curated Library",
+      "libraryDesc": "Classic whitepapers, canonical books, free courses, and hands-on labs to build a real portfolio."
+    },
+    "localFirstNote": "Your progress is saved automatically in your browser (no account required). Export or import JSON anytime in Progress."
+  },
+  "roadmaps": {
+    "title": "Blockchain Roadmaps",
+    "subtitle": "Structured curriculum across 5 progressive tracks. Select any track to explore stages, topics, and track your progress.",
+    "curriculumMap": "Prerequisite Map",
+    "overallProgress": "Your overall progress",
+    "trackProgress": "Track progress",
+    "subtopics": "Subtopic checklist",
+    "resources": "Curated resources",
+    "practice": "Practice this topic",
+    "takeQuiz": "Take Quiz",
+    "reviewFlashcards": "Review Flashcards",
+    "openTopicPage": "Open dedicated page",
+    "backToTrack": "Back to track",
+    "statusLabel": "Topic status"
+  },
+  "quizzes": {
+    "title": "Technical Quizzes",
+    "subtitle": "Test your mastery of cryptography, Bitcoin, EVM, security, and multichain architecture with instant feedback.",
+    "questionsCount": "questions",
+    "bestScore": "Best score",
+    "notAttempted": "Not attempted",
+    "startQuiz": "Start Quiz",
+    "retryQuiz": "Retry Quiz",
+    "questionOf": "Question {current} of {total}",
+    "nextQuestion": "Next question",
+    "finishQuiz": "See results",
+    "correct": "Correct!",
+    "incorrect": "Incorrect",
+    "explanation": "Explanation",
+    "scoreSummary": "You scored {score} out of {total} ({percent}%)",
+    "backToQuizzes": "Back to Quizzes"
+  },
+  "flashcards": {
+    "title": "Flashcards (Spaced Repetition)",
+    "subtitle": "SM-2 algorithm in your browser. Press Space to flip and keys 1–4 to rate your recall.",
+    "dueToday": "Due today",
+    "totalCards": "Total cards",
+    "mastered": "Mastered",
+    "filterTrack": "Filter by track",
+    "showAnswer": "Show answer (Space)",
+    "frontLabel": "Question / Concept",
+    "backLabel": "Answer",
+    "allDoneTitle": "All caught up!",
+    "allDoneDesc": "You reviewed every due flashcard for this filter. Come back tomorrow or practice all cards in free mode.",
+    "practiceAnyway": "Practice all cards anyway",
+    "ratings": {
+      "again": "1 · Again",
+      "hard": "2 · Hard",
+      "good": "3 · Good",
+      "easy": "4 · Easy"
+    }
+  },
+  "resources": {
+    "coursesTitle": "Free Courses",
+    "coursesSubtitle": "Curated university courses, open bootcamps, and high-signal technical series.",
+    "booksTitle": "Book Library",
+    "booksSubtitle": "Essential classics covering cryptography, Bitcoin, Ethereum, distributed systems, and security.",
+    "papersTitle": "Classic Papers & Whitepapers",
+    "papersSubtitle": "Foundational readings that shaped blockchain — from Bitcoin to ZK proofs and Data Availability.",
+    "projectsTitle": "Hands-On Projects (Labs)",
+    "projectsSubtitle": "Learn by building: guided engineering projects to solidify fundamentals and grow your portfolio.",
+    "openResource": "Open resource",
+    "freeBadge": "Free",
+    "paidBadge": "Paid / Optional",
+    "objectives": "What you will build",
+    "stack": "Suggested stack"
+  },
+  "progress": {
+    "title": "My Progress",
+    "subtitle": "Local-first storage: your data stays in your browser. Back up or move across devices via JSON.",
+    "topicsCompleted": "Topics completed",
+    "quizzesCompleted": "Quizzes completed",
+    "flashcardsReviewed": "Flashcards reviewed",
+    "byTrack": "Progress by Track",
+    "backupTitle": "Backup & Portability (JSON)",
+    "backupDesc": "Export your full progress snapshot or import a previously saved file.",
+    "exportBtn": "Export JSON",
+    "importBtn": "Import JSON",
+    "resetBtn": "Reset progress",
+    "resetConfirm": "Are you sure you want to clear all local progress? This action cannot be undone.",
+    "importSuccess": "Progress imported successfully!",
+    "importError": "Invalid JSON file. Please check that it was exported from FaculChain."
+  },
+  "about": {
+    "title": "About FaculChain",
+    "subtitle": "Inspired by Faculdev, built in public to train blockchain engineers with strong fundamentals.",
+    "missionTitle": "Why does FaculChain exist?",
+    "missionBody": "The blockchain space is crowded with noise, shallow tutorials, and short-term hype. Just as Faculdev did for Computer Science, FaculChain organizes blockchain education into an open, rigorous curriculum — starting with cryptography and distributed systems, diving deep into Bitcoin and Ethereum/EVM, and comparing modern architectures like Solana, Cosmos, and Move.",
+    "openSourceTitle": "100% Open Source & Build in Public",
+    "openSourceBody": "All source code is MIT licensed and all educational content in content/ is licensed under CC-BY-SA 4.0. Anyone can suggest improvements, papers, quizzes, flashcards, or translations via Pull Request on GitHub.",
+    "howToContribute": "How to contribute in 3 steps",
+    "step1": "Fork the rayangustavo/faculchain repository on GitHub.",
+    "step2": "Edit or add YAML files under content/pt/ (or translate into content/en/).",
+    "step3": "Run pnpm validate:content and open a Pull Request — CI checks everything automatically."
+  },
+  "changelog": {
+    "title": "Changelog (Build in Public)",
+    "subtitle": "Follow every milestone, release, and public update of FaculChain."
+  },
+  "footer": {
+    "tagline": "Free and open-source Blockchain Engineering roadmaps.",
+    "inspiredBy": "Inspired by Faculdev",
+    "codeLicense": "Code: MIT",
+    "contentLicense": "Content: CC BY-SA 4.0"
+  }
+}

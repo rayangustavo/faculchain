@@ -1,0 +1,19 @@
+name: Tradução (PT ↔ EN)
+description: Voluntarie-se ou reporte melhorias na tradução do conteúdo ou da interface
+title: "[Tradução] "
+labels: ["translation", "good first issue"]
+body:
+  - type: input
+    id: files
+    attributes:
+      label: Arquivo(s) ou Trilha alvo
+      placeholder: "Ex: content/en/roadmaps/02-bitcoin.yaml"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Detalhes
+      description: Informe se está traduzindo um arquivo novo ou corrigindo uma tradução existente.
+    validations:
+      required: true

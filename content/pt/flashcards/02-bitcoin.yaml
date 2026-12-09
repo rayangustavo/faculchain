@@ -1,0 +1,33 @@
+roadmapSlug: bitcoin
+title: Bitcoin & Protocolo Base
+cards:
+  - id: fc-btc-1
+    topicId: btc-utxo-model
+    front: O que é um UTXO no Bitcoin?
+    back: "Unspent Transaction Output — uma saída de transação anterior ainda não gasta. O 'saldo' de uma carteira Bitcoin é simplesmente a soma de todos os UTXOs que suas chaves conseguem desbloquear."
+    difficulty: beginner
+    tags: [utxo, transactions]
+  - id: fc-btc-2
+    topicId: btc-script
+    front: Como o Bitcoin Script valida se um input pode gastar um UTXO?
+    back: Ele concatena o script de desbloqueio (ScriptSig/Witness) com o script de bloqueio (ScriptPubKey) e executa em uma pilha; o gasto é válido se terminar sem erro e com valor verdadeiro (não-zero) no topo da pilha.
+    difficulty: intermediate
+    tags: [script, stack]
+  - id: fc-btc-3
+    topicId: btc-mining-pow
+    front: O que é a Transação Coinbase no Bitcoin?
+    back: É a primeira transação de cada bloco, criada pelo minerador sem inputs de UTXOs anteriores, que emite o subsídio de bloco (novos BTC) mais a soma de todas as taxas do bloco.
+    difficulty: beginner
+    tags: [mining, coinbase]
+  - id: fc-btc-4
+    topicId: btc-segwit-taproot
+    front: Qual a vantagem de privacidade e eficiência do Taproot (P2TR) com MAST?
+    back: No caminho feliz (Key Path), um contrato complexo ou multisig parece uma assinatura Schnorr comum de 1 chave; se precisar usar o Script Path (MAST), apenas o ramo realmente executado é revelado na blockchain.
+    difficulty: advanced
+    tags: [taproot, schnorr, mast]
+  - id: fc-btc-5
+    topicId: btc-lightning
+    front: Como a Lightning Network pune um participante que tenta fechar um canal usando um estado antigo (desatualizado)?
+    back: "Através de transações de justiça (LN-Penalty): se a contraparte publicar um estado revogado, o outro participante (ou uma Watchtower) usa a chave de revogação para reivindicar 100% do saldo do canal."
+    difficulty: advanced
+    tags: [lightning, l2]

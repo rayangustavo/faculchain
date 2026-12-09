@@ -1,0 +1,56 @@
+id: fundamentals-quiz
+roadmapSlug: fundamentals
+title: Quiz — Fundamentos & Criptografia
+description: Valide seu domínio sobre hashes, assinaturas em curvas elípticas, Merkle Trees, redes P2P e consenso BFT.
+difficulty: beginner
+questions:
+  - id: fund-q1
+    topicId: hash-functions
+    prompt: Qual propriedade de uma função hash criptográfica garante que uma mudança de 1 único bit na entrada altera drasticamente a saída?
+    options:
+      - Comutatividade
+      - Efeito Avalanche
+      - Criptografia Simétrica
+      - Homomorfismo
+    correctIndex: 1
+    explanation: O efeito avalanche garante que alterar um único bit da entrada muda aproximadamente 50% dos bits da saída de forma imprevisível.
+  - id: fund-q2
+    topicId: asymmetric-cryptography
+    prompt: Qual curva elíptica é usada tanto pelo Bitcoin quanto pelo Ethereum para assinaturas de transações?
+    options:
+      - Curve25519
+      - P-256 (secp256r1)
+      - secp256k1
+      - BLS12-381
+    correctIndex: 2
+    explanation: Tanto Bitcoin quanto Ethereum utilizam a curva secp256k1 para ECDSA (e Schnorr no Bitcoin Taproot).
+  - id: fund-q3
+    topicId: merkle-trees
+    prompt: Qual é a complexidade de tamanho de uma Merkle Proof para provar que 1 transação pertence a um bloco com N transações?
+    options:
+      - O(1)
+      - O(log N)
+      - O(N)
+      - O(N²)
+    correctIndex: 1
+    explanation: Uma Merkle Proof precisa apenas dos hashes irmãos ao longo do caminho da folha até a raiz, exigindo O(log₂ N) hashes.
+  - id: fund-q4
+    topicId: consensus-mechanisms
+    prompt: Em protocolos clássicos tolerantes a falhas bizantinas (BFT) como PBFT/CometBFT, qual é o limite máximo de validadores maliciosos (f) tolerados em uma rede de N validadores?
+    options:
+      - Menos de 1/2 (N >= 2f + 1)
+      - Menos de 1/3 (N >= 3f + 1)
+      - Menos de 2/3 (N >= 1.5f + 1)
+      - Nenhum validador malicioso é tolerado
+    correctIndex: 1
+    explanation: Algoritmos BFT clássicos requerem N >= 3f + 1 para manter safety e liveness mesmo com até f nós bizantinos arbitrários.
+  - id: fund-q5
+    topicId: p2p-networking
+    prompt: O que caracteriza um Ataque Eclipse em uma rede P2P blockchain?
+    options:
+      - Criar milhões de identidades falsas para controlar o consenso PoW
+      - Isolar um nó específico controlando todas as suas conexões de entrada e saída com peers maliciosos
+      - Explorar um erro de arredondamento em um contrato inteligente
+      - Reverter blocos já finalizados após 6 confirmações sem poder computacional
+    correctIndex: 1
+    explanation: No ataque Eclipse, o atacante monopoliza todas as conexões de rede de um nó vítima, controlando a visão que ele tem da blockchain.

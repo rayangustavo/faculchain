@@ -1,0 +1,184 @@
+{
+  "metadata": {
+    "title": "FaculChain — Roadmaps gratuitos de Engenharia Blockchain",
+    "description": "Currículo aberto e gratuito de Blockchain focado em Bitcoin, Ethereum/EVM, Segurança, ZK e outras grandes redes. Com quizzes, flashcards e curadoria open-source."
+  },
+  "nav": {
+    "roadmaps": "Roadmaps",
+    "quizzes": "Quizzes",
+    "flashcards": "Flashcards",
+    "library": "Biblioteca",
+    "courses": "Cursos",
+    "books": "Livros",
+    "papers": "Papers",
+    "projects": "Projetos",
+    "progress": "Progresso",
+    "about": "Sobre",
+    "changelog": "Changelog",
+    "searchPlaceholder": "Buscar tópicos, papers, livros..."
+  },
+  "common": {
+    "openSource": "Open Source • Build in Public",
+    "contributeGithub": "Contribuir no GitHub",
+    "suggestResource": "Sugerir recurso no GitHub",
+    "editOnGithub": "Editar este conteúdo no GitHub",
+    "fallbackBanner": "Este conteúdo ainda está disponível apenas em Português. Ajude a traduzir para Inglês abrindo um PR no GitHub!",
+    "helpTranslate": "Ajudar a traduzir",
+    "hours": "h estimadas",
+    "minutes": "min",
+    "topics": "tópicos",
+    "stages": "etapas",
+    "prerequisites": "Pré-requisitos",
+    "none": "Nenhum",
+    "all": "Todos",
+    "search": "Buscar...",
+    "resetFilters": "Limpar filtros",
+    "emptyResults": "Nenhum item encontrado para os filtros selecionados.",
+    "difficulty": {
+      "beginner": "Iniciante",
+      "intermediate": "Intermediário",
+      "advanced": "Avançado"
+    },
+    "status": {
+      "not_started": "Não iniciado",
+      "in_progress": "Estudando",
+      "completed": "Concluído"
+    },
+    "resourceTypes": {
+      "docs": "Documentação",
+      "video": "Vídeo",
+      "article": "Artigo",
+      "paper": "Paper",
+      "course": "Curso",
+      "book": "Livro",
+      "tool": "Ferramenta"
+    }
+  },
+  "home": {
+    "badge": "Currículo Aberto de Engenharia Blockchain",
+    "heroTitle": "Aprenda Blockchain com rigor de faculdade, 100% gratuito.",
+    "heroSubtitle": "Roadmaps interativos, quizzes, flashcards com repetição espaçada e curadoria de papers, livros, cursos e projetos — com foco profundo em Bitcoin, Ethereum/EVM e grandes protocolos.",
+    "ctaStart": "Explorar Roadmaps",
+    "ctaAbout": "Como funciona",
+    "tracksTitle": "A Grade Curricular (5 Trilhas)",
+    "tracksSubtitle": "Siga em ordem de pré-requisitos ou vá direto ao protocolo que deseja dominar.",
+    "viewTrack": "Abrir trilha",
+    "featuresTitle": "Ferramentas feitas para retenção real",
+    "features": {
+      "roadmapsTitle": "Roadmaps Interativos",
+      "roadmapsDesc": "Etapas conectadas com pré-requisitos claros, checklists de subtópicos e recursos curados sem ruído.",
+      "quizzesTitle": "Quizzes Técnicos",
+      "quizzesDesc": "Valide seu entendimento com questões práticas e explicações detalhadas para cada resposta.",
+      "flashcardsTitle": "Flashcards SM-2",
+      "flashcardsDesc": "Repetição espaçada direto no navegador para fixar criptografia, opcodes, consensos e vulnerabilidades.",
+      "libraryTitle": "Biblioteca Curada",
+      "libraryDesc": "Whitepapers clássicos, livros canônicos, cursos gratuitos e projetos práticos para construir portfólio."
+    },
+    "localFirstNote": "Seu progresso é salvo automaticamente no seu navegador (sem precisar criar conta). Exporte ou importe em JSON quando quiser em Progresso."
+  },
+  "roadmaps": {
+    "title": "Roadmaps de Blockchain",
+    "subtitle": "Currículo estruturado em 5 trilhas progressivas. Clique em qualquer trilha para explorar etapas, tópicos e marcar seu progresso.",
+    "curriculumMap": "Mapa de Pré-requisitos",
+    "overallProgress": "Seu progresso geral",
+    "trackProgress": "Progresso da trilha",
+    "subtopics": "Checklist de subtópicos",
+    "resources": "Recursos curados",
+    "practice": "Praticar este tópico",
+    "takeQuiz": "Fazer Quiz",
+    "reviewFlashcards": "Revisar Flashcards",
+    "openTopicPage": "Abrir página dedicada",
+    "backToTrack": "Voltar para a trilha",
+    "statusLabel": "Status do tópico"
+  },
+  "quizzes": {
+    "title": "Quizzes Técnicos",
+    "subtitle": "Teste seu domínio sobre criptografia, Bitcoin, EVM, segurança e arquitetura multichain com feedback imediato.",
+    "questionsCount": "questões",
+    "bestScore": "Melhor nota",
+    "notAttempted": "Ainda não feito",
+    "startQuiz": "Iniciar Quiz",
+    "retryQuiz": "Refazer Quiz",
+    "questionOf": "Questão {current} de {total}",
+    "nextQuestion": "Próxima questão",
+    "finishQuiz": "Ver resultado",
+    "correct": "Correto!",
+    "incorrect": "Incorreto",
+    "explanation": "Explicação",
+    "scoreSummary": "Você acertou {score} de {total} ({percent}%)",
+    "backToQuizzes": "Voltar para Quizzes"
+  },
+  "flashcards": {
+    "title": "Flashcards (Repetição Espaçada)",
+    "subtitle": "Algoritmo SM-2 no navegador. Use Espaço para virar o cartão e as teclas 1–4 para avaliar sua lembrança.",
+    "dueToday": "Pendentes hoje",
+    "totalCards": "Total de cartões",
+    "mastered": "Dominados",
+    "filterTrack": "Filtrar por trilha",
+    "showAnswer": "Mostrar resposta (Espaço)",
+    "frontLabel": "Pergunta / Conceito",
+    "backLabel": "Resposta",
+    "allDoneTitle": "Revisão em dia!",
+    "allDoneDesc": "Você revisou todos os flashcards pendentes deste filtro. Volte amanhã ou pratique todos os cartões no modo livre.",
+    "practiceAnyway": "Revisar todos mesmo assim",
+    "ratings": {
+      "again": "1 · Errei",
+      "hard": "2 · Difícil",
+      "good": "3 · Bom",
+      "easy": "4 · Fácil"
+    }
+  },
+  "resources": {
+    "coursesTitle": "Cursos Gratuitos",
+    "coursesSubtitle": "Curadoria de cursos universitários, bootcamps abertos e séries técnicas de alta qualidade.",
+    "booksTitle": "Biblioteca de Livros",
+    "booksSubtitle": "Clássicos indispensáveis de criptografia, Bitcoin, Ethereum, sistemas distribuídos e segurança.",
+    "papersTitle": "Papers & Whitepapers Clássicos",
+    "papersSubtitle": "Leituras fundamentais que moldaram o ecossistema blockchain — do Bitcoin ao ZK e Data Availability.",
+    "projectsTitle": "Projetos Práticos (Labs)",
+    "projectsSubtitle": "Mão na massa: projetos guiados para consolidar fundamentos e construir um portfólio técnico real.",
+    "openResource": "Acessar recurso",
+    "freeBadge": "Gratuito",
+    "paidBadge": "Pago / Opcional",
+    "objectives": "O que você vai construir",
+    "stack": "Stack sugerida"
+  },
+  "progress": {
+    "title": "Meu Progresso",
+    "subtitle": "Armazenamento local-first: seus dados ficam salvos no seu navegador. Faça backup ou transfira entre dispositivos via JSON.",
+    "topicsCompleted": "Tópicos concluídos",
+    "quizzesCompleted": "Quizzes concluídos",
+    "flashcardsReviewed": "Flashcards revisados",
+    "byTrack": "Progresso por Trilha",
+    "backupTitle": "Backup & Portabilidade (JSON)",
+    "backupDesc": "Exporte seu progresso completo ou importe um arquivo salvo anteriormente.",
+    "exportBtn": "Exportar JSON",
+    "importBtn": "Importar JSON",
+    "resetBtn": "Resetar progresso",
+    "resetConfirm": "Tem certeza que deseja apagar todo o seu progresso local? Esta ação não pode ser desfeita.",
+    "importSuccess": "Progresso importado com sucesso!",
+    "importError": "Arquivo JSON inválido. Verifique o formato exportado pelo FaculChain."
+  },
+  "about": {
+    "title": "Sobre o FaculChain",
+    "subtitle": "Inspirado no Faculdev, construído em público para formar engenheiros blockchain com base sólida.",
+    "missionTitle": "Por que o FaculChain existe?",
+    "missionBody": "O ecossistema blockchain está cheio de ruído, tutoriais superficiais e hype de curto prazo. Assim como o Faculdev fez para Ciência da Computação, o FaculChain organiza o aprendizado de blockchain como um currículo aberto e rigoroso — começando por criptografia e sistemas distribuídos, mergulhando fundo em Bitcoin e Ethereum/EVM, e comparando arquiteturas modernas como Solana, Cosmos e Move.",
+    "openSourceTitle": "100% Open Source & Build in Public",
+    "openSourceBody": "Todo o código-fonte é licenciado sob MIT e todo o conteúdo educacional em content/ sob CC-BY-SA 4.0. Qualquer pessoa pode propor melhorias, novos papers, quizzes, flashcards ou traduções via Pull Request no GitHub.",
+    "howToContribute": "Como contribuir em 3 passos",
+    "step1": "Faça fork do repositório rayangustavo/faculchain no GitHub.",
+    "step2": "Edite ou adicione arquivos YAML em content/pt/ (ou traduza para content/en/).",
+    "step3": "Rode pnpm validate:content e abra um Pull Request — o CI valida tudo automaticamente."
+  },
+  "changelog": {
+    "title": "Changelog (Build in Public)",
+    "subtitle": "Acompanhe cada marco, entrega e evolução pública do FaculChain."
+  },
+  "footer": {
+    "tagline": "Roadmaps gratuitos e open-source de Engenharia Blockchain.",
+    "inspiredBy": "Inspirado no Faculdev",
+    "codeLicense": "Código: MIT",
+    "contentLicense": "Conteúdo: CC BY-SA 4.0"
+  }
+}

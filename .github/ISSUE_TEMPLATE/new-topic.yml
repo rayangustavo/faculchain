@@ -1,0 +1,29 @@
+name: Propor Novo Tópico ou Melhoria de Roadmap
+description: Sugira um novo tópico, subtópicos, quiz ou flashcards para uma trilha
+title: "[Roadmap] "
+labels: ["content", "roadmap"]
+body:
+  - type: dropdown
+    id: track
+    attributes:
+      label: Trilha
+      options:
+        - 1. Fundamentos & Criptografia
+        - 2. Bitcoin & Protocolo Base
+        - 3. Ethereum & Ecossistema EVM
+        - 4. Segurança, Auditoria & ZK
+        - 5. Outras Chains (Multichain)
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Descrição da proposta
+      description: Qual tópico/conceito deveria ser adicionado ou melhorado, e quais pré-requisitos ele tem?
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Referências sugeridas (opcional)
+      description: Links gratuitos, documentações ou papers para este tópico.

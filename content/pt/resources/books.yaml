@@ -1,0 +1,81 @@
+items:
+  - id: mastering-bitcoin
+    title: Mastering Bitcoin (3rd Edition)
+    authors: Andreas M. Antonopoulos & David A. Harding
+    year: 2023
+    url: https://github.com/bitcoinbook/bitcoinbook
+    description: A bíblia técnica do Bitcoin — cobre chaves, transações, Script, SegWit, Taproot e operação de nós. Disponível open-source no GitHub.
+    track: bitcoin
+    difficulty: intermediate
+    language: en
+    free: true
+  - id: programming-bitcoin
+    title: Programming Bitcoin
+    authors: Jimmy Song
+    year: 2019
+    url: https://github.com/jimmysong/programmingbitcoin
+    description: "Aprenda implementando uma biblioteca Bitcoin do zero em Python: corpos finitos, curvas elípticas, transações, blocos e SPV."
+    track: bitcoin
+    difficulty: intermediate
+    language: en
+    free: false
+  - id: mastering-lightning
+    title: Mastering the Lightning Network
+    authors: Andreas M. Antonopoulos, Olaoluwa Osuntokun & Rene Pickhardt
+    year: 2021
+    url: https://github.com/lnbook/lnbook
+    description: Guia técnico definitivo sobre canais de pagamento, HTLCs, roteamento Onion e arquitetura da Lightning Network. Open-source no GitHub.
+    track: bitcoin
+    difficulty: advanced
+    language: en
+    free: true
+  - id: mastering-ethereum
+    title: Mastering Ethereum
+    authors: Andreas M. Antonopoulos & Gavin Wood
+    year: 2018
+    url: https://github.com/ethereumbook/ethereumbook
+    description: Clássico open-source sobre fundamentos da EVM, contas, smart contracts, tokens e segurança no ecossistema Ethereum.
+    track: ethereum
+    difficulty: intermediate
+    language: en
+    free: true
+  - id: eth2book
+    title: Upgrading Ethereum (Eth2Book)
+    authors: Ben Edgington
+    year: 2024
+    url: https://eth2book.info/
+    description: Referência gratuita e aprofundada sobre o consenso Proof of Stake do Ethereum (Beacon Chain, Casper FFG, LMD-GHOST e slashing).
+    track: ethereum
+    difficulty: advanced
+    language: en
+    free: true
+  - id: princeton-bitcoin-book
+    title: Bitcoin and Cryptocurrency Technologies
+    authors: Arvind Narayanan, Joseph Bonneau, Edward Felten, Andrew Miller & Steven Goldfeder
+    year: 2016
+    url: https://d28rh4a8wq0iu5.cloudfront.net/bitcointech/readings/princeton_bitcoin_book.pdf
+    description: Livro-texto da Universidade de Princeton com base acadêmica sólida em criptografia, consenso e descentralização.
+    track: fundamentals
+    difficulty: beginner
+    language: en
+    free: true
+  - id: moonmath-manual
+    title: The MoonMath Manual to zk-SNARKs
+    authors: Least Authority
+    year: 2022
+    url: https://github.com/LeastAuthority/moonmath-manual
+    description: Livro gratuito que constrói passo a passo a matemática de curvas elípticas, emparelhamentos e circuitos aritméticos para zk-SNARKs.
+    track: security-zk
+    difficulty: advanced
+    language: en
+    free: true
+  - id: the-move-book
+    title: The Move Book
+    authors: Mysten Labs / Sui Community
+    year: 2024
+    url: https://move-book.com/
+    description: Livro oficial e gratuito para dominar programação orientada a recursos na linguagem Move e o modelo de objetos da Sui.
+    track: multichain
+    difficulty: intermediate
+    language: en
+    free: true
