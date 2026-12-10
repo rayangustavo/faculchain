@@ -8,11 +8,12 @@ import {
   Layers,
   Map,
   ShieldCheck,
+  Sparkles,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Badge, Card } from "@/components/ui/primitives";
 import { RoadmapCardProgress } from "@/components/roadmap/RoadmapCardProgress";
-import { getRoadmaps } from "@/lib/content/loader";
+import { getArticles, getRoadmaps } from "@/lib/content/loader";
 import type { AppLocale } from "@/i18n/routing";
 
 export default async function HomePage({
@@ -24,8 +25,12 @@ export default async function HomePage({
   setRequestLocale(locale);
 
   const t = await getTranslations("home");
+  const articlesT = await getTranslations("articles");
   const common = await getTranslations("common");
   const roadmaps = getRoadmaps(locale);
+  const classicArticles = getArticles(locale)
+    .data.filter((a) => a.classic)
+    .slice(0, 3);
 
   const features = [
     {
@@ -148,6 +153,71 @@ export default async function HomePage({
               </Link>
             );
           })}
+        </div>
+      </section>
+
+      <section className="space-y-6">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div className="space-y-1">
+            <h2 className="text-2xl font-bold tracking-tight">
+              {t("classicArticlesTitle")}
+            </h2>
+            <p className="text-sm text-muted-foreground">
+              {t("classicArticlesSubtitle")}
+            </p>
+          </div>
+          <Link
+            href="/articles"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-600 hover:underline dark:text-amber-400"
+          >
+            {articlesT("viewAll")}
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-3">
+          {classicArticles.map((article) => (
+            <Link
+              key={article.id}
+              href={`/articles/${article.id}`}
+              className="group block"
+            >
+              <Card className="flex h-full flex-col justify-between space-y-4 p-5 transition group-hover:border-amber-500/60 group-hover:shadow-md">
+                <div className="space-y-2.5">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <Badge variant="amber">
+                      <Sparkles className="h-3 w-3" />
+                      {articlesT("classicBadge")}
+                    </Badge>
+                    <Badge variant="secondary">
+                      {articlesT(`categories.${article.category}`)}
+                    </Badge>
+                  </div>
+                  <h3 className="text-base font-bold leading-snug group-hover:text-amber-600 dark:group-hover:text-amber-400">
+                    {article.title}
+                  </h3>
+                  <div className="text-xs font-medium text-muted-foreground">
+                    {article.authors} · {article.year}
+                  </div>
+                  <p className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+                    {article.summary}
+                  </p>
+                </div>
+                <div className="flex items-center justify-between border-t border-border pt-3 text-xs text-muted-foreground">
+                  <span className="inline-flex items-center gap-1">
+                    <Clock className="h-3.5 w-3.5" />
+                    {articlesT("readingTime", {
+                      minutes: article.readingMinutes,
+                    })}
+                  </span>
+                  <span className="inline-flex items-center gap-1 font-semibold text-amber-600 dark:text-amber-400">
+                    {articlesT("viewGuide")}
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </span>
+                </div>
+              </Card>
+            </Link>
+          ))}
         </div>
       </section>
 

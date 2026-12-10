@@ -16,6 +16,7 @@ const SERVER_SNAPSHOT: UserProgressSnapshot = {
   topics: {},
   quizzes: {},
   flashcards: {},
+  articles: {},
 };
 
 let cachedRaw: string | null | undefined;
@@ -159,6 +160,44 @@ export function useProgress() {
     [commit]
   );
 
+  const toggleArticleRead = useCallback(
+    (articleId: string) => {
+      const current = defaultProgressStore.load();
+      const prev = current.articles[articleId];
+      commit({
+        ...current,
+        articles: {
+          ...current.articles,
+          [articleId]: {
+            read: !(prev?.read ?? false),
+            saved: prev?.saved ?? false,
+            updatedAt: new Date().toISOString(),
+          },
+        },
+      });
+    },
+    [commit]
+  );
+
+  const toggleArticleSaved = useCallback(
+    (articleId: string) => {
+      const current = defaultProgressStore.load();
+      const prev = current.articles[articleId];
+      commit({
+        ...current,
+        articles: {
+          ...current.articles,
+          [articleId]: {
+            read: prev?.read ?? false,
+            saved: !(prev?.saved ?? false),
+            updatedAt: new Date().toISOString(),
+          },
+        },
+      });
+    },
+    [commit]
+  );
+
   const exportJSON = useCallback(() => defaultProgressStore.exportJSON(), []);
 
   const importJSON = useCallback((raw: string) => {
@@ -181,6 +220,8 @@ export function useProgress() {
     toggleSubtopic,
     recordQuizAttempt,
     reviewFlashcard,
+    toggleArticleRead,
+    toggleArticleSaved,
     exportJSON,
     importJSON,
     resetProgress,

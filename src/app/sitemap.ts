@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getQuizzes, getRoadmaps } from "@/lib/content/loader";
+import { getArticles, getQuizzes, getRoadmaps } from "@/lib/content/loader";
 import { routing } from "@/i18n/routing";
 import { SITE_CONFIG } from "@/lib/site";
 
@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/courses",
     "/books",
     "/papers",
+    "/articles",
     "/projects",
     "/progress",
     "/about",
@@ -21,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const roadmaps = getRoadmaps("pt");
   const quizzes = getQuizzes("pt");
+  const articles = getArticles("pt").data;
   const entries: MetadataRoute.Sitemap = [];
 
   for (const locale of routing.locales) {
@@ -44,6 +46,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const { data: q } of quizzes) {
       entries.push({
         url: `${base}/${locale}/quizzes/${q.id}`,
+        lastModified: new Date(),
+      });
+    }
+    for (const a of articles) {
+      entries.push({
+        url: `${base}/${locale}/articles/${a.id}`,
         lastModified: new Date(),
       });
     }

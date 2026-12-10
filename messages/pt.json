@@ -11,11 +11,12 @@
     "courses": "Cursos",
     "books": "Livros",
     "papers": "Papers",
+    "articles": "Artigos",
     "projects": "Projetos",
     "progress": "Progresso",
     "about": "Sobre",
     "changelog": "Changelog",
-    "searchPlaceholder": "Buscar tópicos, papers, livros..."
+    "searchPlaceholder": "Buscar tópicos, artigos, papers, livros..."
   },
   "common": {
     "openSource": "Open Source • Build in Public",
@@ -63,6 +64,8 @@
     "tracksTitle": "A Grade Curricular (5 Trilhas)",
     "tracksSubtitle": "Siga em ordem de pré-requisitos ou vá direto ao protocolo que deseja dominar.",
     "viewTrack": "Abrir trilha",
+    "classicArticlesTitle": "Artigos Clássicos & Curados",
+    "classicArticlesSubtitle": "Ensaios seminais, deep dives e post-mortems indispensáveis para formar repertório de engenharia blockchain.",
     "featuresTitle": "Ferramentas feitas para retenção real",
     "features": {
       "roadmapsTitle": "Roadmaps Interativos",
@@ -89,7 +92,8 @@
     "reviewFlashcards": "Revisar Flashcards",
     "openTopicPage": "Abrir página dedicada",
     "backToTrack": "Voltar para a trilha",
-    "statusLabel": "Status do tópico"
+    "statusLabel": "Status do tópico",
+    "recommendedArticles": "Artigos recomendados para este tópico"
   },
   "quizzes": {
     "title": "Quizzes Técnicos",
@@ -143,12 +147,55 @@
     "objectives": "O que você vai construir",
     "stack": "Stack sugerida"
   },
+  "articles": {
+    "title": "Artigos Clássicos & Curados",
+    "subtitle": "Ensaios seminais, deep dives técnicos e post-mortems selecionados que moldaram a engenharia de protocolos blockchain.",
+    "classicBadge": "Clássico",
+    "viewAll": "Ver todos os artigos",
+    "viewGuide": "Ver guia de leitura",
+    "originalShort": "Original",
+    "readOriginal": "Ler artigo original",
+    "backToArticles": "Voltar para Artigos",
+    "whyReadTitle": "Por que ler este artigo",
+    "keyTakeawaysTitle": "Principais aprendizados",
+    "relatedTopicsTitle": "Tópicos relacionados no Roadmap",
+    "readingTime": "~{minutes} min",
+    "markAsRead": "Marcar como lido",
+    "markedAsRead": "Lido",
+    "markReadShort": "Marcar lido",
+    "readShort": "Lido",
+    "saveForLater": "Salvar para depois",
+    "saved": "Salvo",
+    "filterTrack": "Filtrar por trilha",
+    "filterCategory": "Filtrar por categoria",
+    "filterDifficulty": "Filtrar por dificuldade",
+    "allTracks": "Todas as trilhas",
+    "allCategories": "Todas as categorias",
+    "allDifficulties": "Todas as dificuldades",
+    "progressSummary": "{read}/{total} lidos · {saved} salvos",
+    "categories": {
+      "classic": "Clássico / Seminal",
+      "deep-dive": "Deep Dive Técnico",
+      "post-mortem": "Post-Mortem & Segurança",
+      "architecture": "Arquitetura & Protocolo",
+      "essay": "Ensaio & Economia"
+    },
+    "statusFilters": {
+      "all": "Todos",
+      "classic": "Clássicos",
+      "saved": "Salvos",
+      "read": "Lidos",
+      "unread": "Não lidos"
+    }
+  },
   "progress": {
     "title": "Meu Progresso",
     "subtitle": "Armazenamento local-first: seus dados ficam salvos no seu navegador. Faça backup ou transfira entre dispositivos via JSON.",
     "topicsCompleted": "Tópicos concluídos",
     "quizzesCompleted": "Quizzes concluídos",
     "flashcardsReviewed": "Flashcards revisados",
+    "articlesRead": "Artigos lidos",
+    "articlesSaved": "{count} salvos para ler",
     "byTrack": "Progresso por Trilha",
     "backupTitle": "Backup & Portabilidade (JSON)",
     "backupDesc": "Exporte seu progresso completo ou importe um arquivo salvo anteriormente.",

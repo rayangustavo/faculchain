@@ -17,10 +17,12 @@ export function ProgressDashboard({
   tracks,
   totalQuizzes,
   totalFlashcards,
+  totalArticles,
 }: {
   tracks: TrackSummary[];
   totalQuizzes: number;
   totalFlashcards: number;
+  totalArticles: number;
 }) {
   const t = useTranslations("progress");
   const { snapshot, hydrated, exportJSON, importJSON, resetProgress } =
@@ -39,6 +41,12 @@ export function ProgressDashboard({
   const completedQuizzes = hydrated ? Object.keys(snapshot.quizzes).length : 0;
   const reviewedFlashcards = hydrated
     ? Object.keys(snapshot.flashcards).length
+    : 0;
+  const readArticles = hydrated
+    ? Object.values(snapshot.articles).filter((a) => a.read).length
+    : 0;
+  const savedArticles = hydrated
+    ? Object.values(snapshot.articles).filter((a) => a.saved).length
     : 0;
 
   const handleExport = () => {
@@ -71,7 +79,7 @@ export function ProgressDashboard({
 
   return (
     <div className="space-y-8">
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card className="p-5">
           <div className="text-xs text-muted-foreground">
             {t("topicsCompleted")}
@@ -103,6 +111,20 @@ export function ProgressDashboard({
             <span className="text-base text-muted-foreground">
               /{totalFlashcards}
             </span>
+          </div>
+        </Card>
+        <Card className="p-5">
+          <div className="text-xs text-muted-foreground">
+            {t("articlesRead")}
+          </div>
+          <div className="mt-1 font-mono text-2xl font-bold">
+            {readArticles}
+            <span className="text-base text-muted-foreground">
+              /{totalArticles}
+            </span>
+          </div>
+          <div className="mt-1 text-xs text-muted-foreground">
+            {t("articlesSaved", { count: savedArticles })}
           </div>
         </Card>
       </div>

@@ -1,0 +1,308 @@
+items:
+  - id: szabo-smart-contracts-1994
+    title: "Smart Contracts"
+    authors: Nick Szabo
+    source: Phonetic Sciences / Essay Original
+    year: 1994
+    url: https://www.fon.hum.uva.nl/rob/Courses/InformationInSpeech/CDROM/Literature/LOTwinterschool2006/szabo.best.vwh.net/smart.contracts.html
+    summary: O ensaio seminal que cunhou o termo "smart contract" mais de uma década antes do Bitcoin, usando a máquina de vendas automática como analogia de protocolo autoexecutável.
+    whyRead: Estabelece o modelo mental original de contratos como protocolos criptográficos verificáveis que minimizam a dependência de intermediários de confiança.
+    keyTakeaways:
+      - Contratos digitais podem embutir cláusulas diretamente em hardware e software para tornar violações proibitivamente caras.
+      - Propriedade observável, verificável e executável reduz custos de coordenação e arbitragem.
+      - O conceito precede blockchains e explica por que execução determinística é tão valiosa.
+    track: fundamentals
+    category: classic
+    difficulty: beginner
+    language: en
+    readingMinutes: 12
+    classic: true
+    relatedTopicIds:
+      - asymmetric-cryptography
+      - eth-solidity-foundry
+
+  - id: szabo-shelling-out
+    title: "Shelling Out: The Origins of Money"
+    authors: Nick Szabo
+    source: Satoshi Nakamoto Institute
+    year: 2002
+    url: https://nakamotoinstitute.org/library/shelling-out/
+    summary: Investigação histórica e antropológica sobre como colecionáveis escassos e difíceis de falsificar evoluíram para dinheiro e transferência de valor sem confiança.
+    whyRead: Explica o conceito de "unforgeable costliness" (custo infalsificável), base econômica direta para entender por que Proof of Work funciona.
+    keyTakeaways:
+      - Dinheiro emerge historicamente de bens escassos cujo custo de produção não pode ser falsificado.
+      - A escassez verificável reduz a necessidade de memória social ou autoridade central em trocas entre desconhecidos.
+      - Conecta economia monetária clássica diretamente ao design de emissão do Bitcoin.
+    track: fundamentals
+    category: essay
+    difficulty: beginner
+    language: en
+    readingMinutes: 25
+    classic: true
+    relatedTopicIds:
+      - consensus-mechanisms
+      - btc-mining-pow
+
+  - id: vitalik-meaning-of-decentralization
+    title: "The Meaning of Decentralization"
+    authors: Vitalik Buterin
+    source: Medium / Vitalik Buterin
+    year: 2017
+    url: https://medium.com/@VitalikButerin/the-meaning-of-decentralization-a0c92b76a274
+    summary: Decompõe o termo "descentralização" em três eixos ortogonais — arquitetural, político e lógico — e analisa por que tolerância a falhas, resistência a ataques e resistência a conluio importam.
+    whyRead: É a referência padrão da indústria para avaliar trade-offs reais de descentralização em qualquer protocolo sem cair em slogans vagos.
+    keyTakeaways:
+      - Blockchains são politicamente e arquiteturalmente descentralizadas, mas logicamente centralizadas (um único estado global).
+      - Descentralização existe para obter tolerância a falhas, resistência a ataques e resistência a conluio.
+      - Sem separar os três eixos, comparações entre protocolos perdem rigor técnico.
+    track: fundamentals
+    category: classic
+    difficulty: beginner
+    language: en
+    readingMinutes: 14
+    classic: true
+    relatedTopicIds:
+      - p2p-networking
+      - consensus-mechanisms
+
+  - id: finney-rpow
+    title: "RPOW — Reusable Proofs of Work"
+    authors: Hal Finney
+    source: Satoshi Nakamoto Institute
+    year: 2004
+    url: https://nakamotoinstitute.org/library/rpow/
+    summary: Apresenta o sistema de provas de trabalho reutilizáveis baseado no Hashcash de Adam Back, um dos precursores técnicos mais próximos do Bitcoin.
+    whyRead: Mostra exatamente qual problema faltava resolver antes de 2008 — transferir provas de trabalho sem depender de um servidor central confiável.
+    keyTakeaways:
+      - Hashcash provava trabalho gasto, mas não podia ser transferido de uma pessoa para outra.
+      - RPOW permitiu reuso de tokens PoW, mas ainda dependia de hardware confiável (IBM 4758) para evitar gasto duplo.
+      - Entender essa limitação deixa cristalina a inovação do consenso distribuído do Bitcoin.
+    track: bitcoin
+    category: classic
+    difficulty: intermediate
+    language: en
+    readingMinutes: 15
+    classic: true
+    relatedTopicIds:
+      - hash-functions
+      - btc-mining-pow
+
+  - id: lopp-bitcoin-utxo-model
+    title: "The UTXO Model Explained"
+    authors: Jameson Lopp
+    source: Casa / Jameson Lopp
+    year: 2017
+    url: https://blog.lopp.net/the-challenges-of-optimizing-unspent-output-selection/
+    summary: Analisa em profundidade o modelo UTXO do Bitcoin e os desafios práticos de coin selection, privacidade, fragmentação de dust e taxas de transação.
+    whyRead: Vai além da teoria básica de UTXOs e mostra os problemas reais enfrentados por engenheiros de carteiras e nós em produção.
+    keyTakeaways:
+      - Selecionar UTXOs envolve um trade-off contínuo entre taxas imediatas, tamanho futuro do conjunto UTXO e privacidade.
+      - Evitar criação de outputs de troco desnecessários reduz custo on-chain e vazamento de heurísticas.
+      - O conjunto UTXO em RAM é um dos principais gargalos de validação de full nodes.
+    track: bitcoin
+    category: deep-dive
+    difficulty: intermediate
+    language: en
+    readingMinutes: 16
+    classic: false
+    relatedTopicIds:
+      - btc-utxo-model
+      - btc-script
+
+  - id: bitcoin-optech-taproot
+    title: "Taproot is Coming: What It Is, and How It Will Benefit Bitcoin"
+    authors: Aaron van Wirdum & Bitcoin Optech
+    source: Bitcoin Optech
+    year: 2021
+    url: https://bitcoinops.org/en/topics/taproot/
+    summary: Guia técnico de referência sobre assinaturas Schnorr (BIP 340), Taproot (BIP 341) e MAST, explicando como contratos complexos passam a parecer transações comuns on-chain.
+    whyRead: Explica de forma objetiva a maior atualização de script e privacidade do Bitcoin desde o SegWit.
+    keyTakeaways:
+      - Assinaturas Schnorr permitem agregação de chaves (MuSig2) e verificação em lote mais eficiente.
+      - MAST revela apenas o ramo do script realmente executado, economizando espaço de bloco e aumentando privacidade.
+      - Gastos cooperativos (key path) tornam multisigs e canais Lightning indistinguíveis de pagamentos simples.
+    track: bitcoin
+    category: architecture
+    difficulty: intermediate
+    language: en
+    readingMinutes: 18
+    classic: false
+    relatedTopicIds:
+      - btc-segwit-taproot
+      - btc-lightning
+
+  - id: vitalik-incomplete-guide-rollups
+    title: "An Incomplete Guide to Rollups"
+    authors: Vitalik Buterin
+    source: vitalik.eth.limo
+    year: 2021
+    url: https://vitalik.eth.limo/general/2021/01/05/rollup.html
+    summary: O artigo que consolidou a arquitetura rollup-centric do Ethereum, comparando Optimistic Rollups e ZK-Rollups em custo de dados, latência de saque e provas de fraude vs validade.
+    whyRead: Leitura obrigatória para entender como L2s herdam a segurança da L1 e por que Data Availability é o verdadeiro gargalo de escalabilidade.
+    keyTakeaways:
+      - Rollups executam transações fora da L1, mas publicam dados comprimidos na L1 para garantir reconstrução de estado.
+      - Optimistic Rollups assumem validade com janela de contestação (fraud proofs); ZK-Rollups provam validade criptograficamente (validity proofs).
+      - A compressão de assinaturas e calldata/blobs define o teto prático de throughput de uma L2.
+    track: ethereum
+    category: classic
+    difficulty: intermediate
+    language: en
+    readingMinutes: 20
+    classic: true
+    relatedTopicIds:
+      - eth-l2-rollups
+      - zk-fundamentals
+
+  - id: vitalik-endgame
+    title: "Endgame"
+    authors: Vitalik Buterin
+    source: vitalik.eth.limo
+    year: 2021
+    url: https://vitalik.eth.limo/general/2021/12/06/endgame.html
+    summary: Argumenta que, no limite de escala, a produção de blocos tende à centralização, mas a validação pode e deve permanecer amplamente descentralizada e resistente à censura.
+    whyRead: Moldou o roadmap moderno de Proposer-Builder Separation (PBS), inclusão de listas e verificação leve em Ethereum e outras L1s.
+    keyTakeaways:
+      - Produção de blocos de alta performance cria economias de escala naturais ligadas a MEV e hardware.
+      - A segurança do protocolo depende de manter a verificação barata (ZK, DAS, fraud proofs) mesmo que construtores sejam especializados.
+      - Separar quem constrói o bloco de quem o valida reduz a captura do consenso.
+    track: ethereum
+    category: essay
+    difficulty: intermediate
+    language: en
+    readingMinutes: 10
+    classic: true
+    relatedTopicIds:
+      - eth-l2-rollups
+      - consensus-mechanisms
+
+  - id: paradime-uniswap-v3-math
+    title: "Liquidity Math in Uniswap v3"
+    authors: Atis Elsts
+    source: Technical Note / Uniswap v3
+    year: 2021
+    url: https://atiselsts.github.io/pdfs/uniswap-v3-liquidity-math.pdf
+    summary: Derivação matemática clara de liquidez concentrada, ticks, sqrtPriceX96 e cálculo de swaps em aritmética de ponto fixo na EVM.
+    whyRead: Desmistifica a matemática de AMMs modernos e serve como ponte prática entre fórmulas de papel e implementação segura em Solidity.
+    keyTakeaways:
+      - Liquidez concentrada transforma um intervalo de preços em uma curva virtual x * y = k muito mais eficiente em capital.
+      - Armazenar raiz quadrada do preço em Q64.96 evita divisões caras e erros acumulados de arredondamento.
+      - Entender o comportamento nos limites de tick é essencial para evitar bugs de contabilidade em protocolos DeFi.
+    track: ethereum
+    category: deep-dive
+    difficulty: advanced
+    language: en
+    readingMinutes: 22
+    classic: false
+    relatedTopicIds:
+      - eth-defi-primitives
+      - eth-solidity-foundry
+
+  - id: robinson-dark-forest
+    title: "Ethereum is a Dark Forest"
+    authors: Dan Robinson & Georgios Konstantopoulos
+    source: Paradigm
+    year: 2020
+    url: https://www.paradigm.xyz/2020/08/ethereum-is-a-dark-forest
+    summary: Relato real de uma tentativa de resgate de fundos presos em um contrato vulnerável no Ethereum, frustrada em segundos por bots generalizados de frontrunning monitorando a mempool.
+    whyRead: O texto mais famoso sobre a realidade adversarial da mempool pública e como bots de arbitragem/MEV operam na prática.
+    keyTakeaways:
+      - Bots generalizados simulam transações pendentes na mempool e copiam chamadas lucrativas sem precisar entender o protocolo.
+      - Ofuscação simples via contratos intermediários não protege contra execução simulada de traces internos.
+      - Operações de resgate em produção exigem envio privado direto a mineradores/builders (Flashbots).
+    track: security-zk
+    category: post-mortem
+    difficulty: beginner
+    language: en
+    readingMinutes: 12
+    classic: true
+    relatedTopicIds:
+      - sec-common-vulns
+      - eth-accounts-evm
+
+  - id: samczsun-escaping-dark-forest
+    title: "Escaping the Dark Forest"
+    authors: samczsun
+    source: samczsun.com
+    year: 2020
+    url: https://samczsun.com/escaping-the-dark-forest/
+    summary: A continuação prática de "Ethereum is a Dark Forest", narrando o resgate bem-sucedido de US$ 9,6 milhões de um contrato vulnerável usando coordenação direta com mineradores.
+    whyRead: Mostra o pensamento metodológico de um dos maiores pesquisadores de segurança Web3 sob pressão extrema em produção.
+    keyTakeaways:
+      - Em incidentes ativos, testar o exploit e o resgate em fork local da mainnet é indispensável antes de qualquer transação real.
+      - Contornar a mempool pública elimina o risco de frontrunning durante operações de white-hat rescue.
+      - Vulnerabilidades sutis em wrappers e tokens não-padrão podem expor fundos mesmo em protocolos auditados.
+    track: security-zk
+    category: post-mortem
+    difficulty: intermediate
+    language: en
+    readingMinutes: 15
+    classic: true
+    relatedTopicIds:
+      - sec-common-vulns
+      - sec-fuzzing-invariants
+
+  - id: vitalik-plonk
+    title: "Understanding PLONK"
+    authors: Vitalik Buterin
+    source: vitalik.eth.limo
+    year: 2019
+    url: https://vitalik.eth.limo/general/2019/09/22/plonk.html
+    summary: Explicação intuitiva e matematicamente acessível de como sistemas modernos de ZK-SNARKs com setup universal (PLONK) transformam computação em polinômios e commitments KZG.
+    whyRead: Uma das melhores pontes entre a teoria abstrata de provas de conhecimento zero e os sistemas reais usados hoje em ZK-Rollups.
+    keyTakeaways:
+      - PLONK substitui circuitos específicos por um setup universal atualizável reutilizável por vários programas.
+      - Restrições de gates e copy constraints são codificadas como identidades polinomiais verificadas em um ponto aleatório.
+      - Polynomial commitment schemes (como KZG) permitem provas sucintas verificáveis em tempo constante.
+    track: security-zk
+    category: deep-dive
+    difficulty: advanced
+    language: en
+    readingMinutes: 25
+    classic: true
+    relatedTopicIds:
+      - zk-fundamentals
+      - hash-functions
+
+  - id: solana-sealevel
+    title: "Sealevel — Parallel Processing Thousands of Smart Contracts"
+    authors: Anatoly Yakovenko
+    source: Solana / Medium
+    year: 2019
+    url: https://medium.com/solana-labs/sealevel-parallel-processing-thousands-of-smart-contracts-d814b4cdfac5
+    summary: Explica como o runtime da Solana executa milhares de transações em paralelo exigindo que cada transação declare antecipadamente todas as contas de leitura e escrita.
+    whyRead: Demonstra com clareza a diferença arquitetural fundamental entre o modelo de contas explícitas da Solana e a execução sequencial tradicional da EVM.
+    keyTakeaways:
+      - Declarar read/write locks no cabeçalho da transação permite escalonar execução paralela sem conflitos de estado.
+      - Separar código imutável (programas) de estado (contas) simplifica o paralelismo e o acesso em memória.
+      - Contenção em contas "quentes" (hot accounts) continua sendo um limite prático que exige design cuidadoso de estado.
+    track: multichain
+    category: architecture
+    difficulty: intermediate
+    language: en
+    readingMinutes: 11
+    classic: true
+    relatedTopicIds:
+      - multi-solana
+      - eth-accounts-evm
+
+  - id: cosmos-appchain-thesis
+    title: "The Cosmos Vision: Internet of Blockchains & Appchains"
+    authors: Ethan Buchman & Jae Kwon
+    source: Cosmos Network
+    year: 2019
+    url: https://v1.cosmos.network/intro
+    summary: Expõe a tese de blockchains soberanas específicas para aplicações (appchains) conectadas por um protocolo padronizado de comunicação cross-chain (IBC) com segurança verificada por light clients.
+    whyRead: Apresenta o contraponto arquitetural ao modelo de L1 monolítica ou rollup-centric, essencial para comparar ecossistemas multichain.
+    keyTakeaways:
+      - Appchains oferecem soberania de governança, modelo de taxas customizado e isolamento de congestionamento.
+      - IBC verifica provas de estado via light clients on-chain em vez de depender de multisigs centralizadas de pontes.
+      - O trade-off central é bootstrapping de segurança econômica versus flexibilidade de execução.
+    track: multichain
+    category: architecture
+    difficulty: beginner
+    language: en
+    readingMinutes: 14
+    classic: false
+    relatedTopicIds:
+      - multi-cosmos-ibc
+      - multi-polkadot

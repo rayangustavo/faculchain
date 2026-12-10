@@ -65,4 +65,33 @@ describe("LocalProgressStore", () => {
     const store = new LocalProgressStore("test:progress:v2");
     expect(() => store.importJSON('{"version": 999}')).toThrow();
   });
+
+  it("persists article read/saved state and imports legacy v1 snapshots without articles", () => {
+    const store = new LocalProgressStore("test:progress:articles");
+    store.reset();
+
+    const snapshot = store.load();
+    snapshot.articles["robinson-dark-forest"] = {
+      read: true,
+      saved: true,
+      updatedAt: new Date().toISOString(),
+    };
+    store.save(snapshot);
+
+    const exported = store.exportJSON();
+    store.reset();
+    const reimported = store.importJSON(exported);
+    expect(reimported.articles["robinson-dark-forest"]?.read).toBe(true);
+    expect(reimported.articles["robinson-dark-forest"]?.saved).toBe(true);
+
+    const legacyJson = JSON.stringify({
+      version: 1,
+      updatedAt: new Date().toISOString(),
+      topics: {},
+      quizzes: {},
+      flashcards: {},
+    });
+    const importedLegacy = store.importJSON(legacyJson);
+    expect(importedLegacy.articles).toEqual({});
+  });
 });

@@ -177,3 +177,33 @@ export const ProjectItemSchema = z.object({
 });
 export type ProjectItem = z.infer<typeof ProjectItemSchema>;
 export const ProjectsFileSchema = z.object({ items: z.array(ProjectItemSchema) });
+
+export const ArticleCategorySchema = z.enum([
+  "classic",
+  "deep-dive",
+  "post-mortem",
+  "architecture",
+  "essay",
+]);
+export type ArticleCategory = z.infer<typeof ArticleCategorySchema>;
+
+export const ArticleItemSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/, "Article ID must be lowercase kebab-case"),
+  title: z.string().min(2),
+  authors: z.string().min(2),
+  source: z.string().min(2),
+  year: z.number().int().min(1970).max(2035),
+  url: SafeHttpUrlSchema,
+  summary: z.string().min(10),
+  whyRead: z.string().min(10),
+  keyTakeaways: z.array(z.string().min(3)).min(1),
+  track: z.string().min(2),
+  category: ArticleCategorySchema,
+  difficulty: DifficultySchema,
+  language: LanguageTagSchema.default("en"),
+  readingMinutes: z.number().int().positive(),
+  classic: z.boolean().default(false),
+  relatedTopicIds: z.array(z.string()).default([]),
+});
+export type ArticleItem = z.infer<typeof ArticleItemSchema>;
+export const ArticlesFileSchema = z.object({ items: z.array(ArticleItemSchema) });

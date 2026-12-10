@@ -11,11 +11,12 @@
     "courses": "Courses",
     "books": "Books",
     "papers": "Papers",
+    "articles": "Articles",
     "projects": "Projects",
     "progress": "Progress",
     "about": "About",
     "changelog": "Changelog",
-    "searchPlaceholder": "Search topics, papers, books..."
+    "searchPlaceholder": "Search topics, articles, papers, books..."
   },
   "common": {
     "openSource": "Open Source • Build in Public",
@@ -63,6 +64,8 @@
     "tracksTitle": "The Curriculum (5 Tracks)",
     "tracksSubtitle": "Follow the prerequisite order or jump straight into the protocol you want to master.",
     "viewTrack": "Open track",
+    "classicArticlesTitle": "Classic & Curated Articles",
+    "classicArticlesSubtitle": "Seminal essays, technical deep dives, and post-mortems essential for building blockchain engineering depth.",
     "featuresTitle": "Built for real long-term retention",
     "features": {
       "roadmapsTitle": "Interactive Roadmaps",
@@ -89,7 +92,8 @@
     "reviewFlashcards": "Review Flashcards",
     "openTopicPage": "Open dedicated page",
     "backToTrack": "Back to track",
-    "statusLabel": "Topic status"
+    "statusLabel": "Topic status",
+    "recommendedArticles": "Recommended articles for this topic"
   },
   "quizzes": {
     "title": "Technical Quizzes",
@@ -143,12 +147,55 @@
     "objectives": "What you will build",
     "stack": "Suggested stack"
   },
+  "articles": {
+    "title": "Classic & Curated Articles",
+    "subtitle": "Seminal essays, technical deep dives, and post-mortems that shaped blockchain protocol engineering.",
+    "classicBadge": "Classic",
+    "viewAll": "View all articles",
+    "viewGuide": "View reading guide",
+    "originalShort": "Original",
+    "readOriginal": "Read original article",
+    "backToArticles": "Back to Articles",
+    "whyReadTitle": "Why read this article",
+    "keyTakeawaysTitle": "Key takeaways",
+    "relatedTopicsTitle": "Related Roadmap Topics",
+    "readingTime": "~{minutes} min",
+    "markAsRead": "Mark as read",
+    "markedAsRead": "Read",
+    "markReadShort": "Mark read",
+    "readShort": "Read",
+    "saveForLater": "Save for later",
+    "saved": "Saved",
+    "filterTrack": "Filter by track",
+    "filterCategory": "Filter by category",
+    "filterDifficulty": "Filter by difficulty",
+    "allTracks": "All tracks",
+    "allCategories": "All categories",
+    "allDifficulties": "All difficulties",
+    "progressSummary": "{read}/{total} read · {saved} saved",
+    "categories": {
+      "classic": "Classic / Seminal",
+      "deep-dive": "Technical Deep Dive",
+      "post-mortem": "Post-Mortem & Security",
+      "architecture": "Architecture & Protocol",
+      "essay": "Essay & Economics"
+    },
+    "statusFilters": {
+      "all": "All",
+      "classic": "Classics",
+      "saved": "Saved",
+      "read": "Read",
+      "unread": "Unread"
+    }
+  },
   "progress": {
     "title": "My Progress",
     "subtitle": "Local-first storage: your data stays in your browser. Back up or move across devices via JSON.",
     "topicsCompleted": "Topics completed",
     "quizzesCompleted": "Quizzes completed",
     "flashcardsReviewed": "Flashcards reviewed",
+    "articlesRead": "Articles read",
+    "articlesSaved": "{count} saved for later",
     "byTrack": "Progress by Track",
     "backupTitle": "Backup & Portability (JSON)",
     "backupDesc": "Export your full progress snapshot or import a previously saved file.",

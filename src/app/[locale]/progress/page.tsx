@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ProgressDashboard } from "@/components/progress/ProgressDashboard";
 import {
+  getArticles,
   getFlashcardDecks,
   getQuizzes,
   getRoadmaps,
@@ -19,6 +20,7 @@ export default async function ProgressPage({
   const roadmaps = getRoadmaps(locale);
   const quizzes = getQuizzes(locale);
   const decks = getFlashcardDecks(locale);
+  const articles = getArticles(locale);
 
   const tracks = roadmaps.map(({ data }) => ({
     slug: data.slug,
@@ -38,6 +40,7 @@ export default async function ProgressPage({
         tracks={tracks}
         totalQuizzes={quizzes.length}
         totalFlashcards={totalFlashcards}
+        totalArticles={articles.data.length}
       />
     </div>
   );

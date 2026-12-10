@@ -8,7 +8,7 @@ function main() {
     `  Roadmaps: ${stats.roadmaps} | Topics: ${stats.topics} | Quizzes: ${stats.quizzes} | Flashcards: ${stats.flashcards}`
   );
   console.log(
-    `  Courses: ${stats.courses} | Books: ${stats.books} | Papers: ${stats.papers} | Projects: ${stats.projects}`
+    `  Courses: ${stats.courses} | Books: ${stats.books} | Papers: ${stats.papers} | Articles: ${stats.articles} | Projects: ${stats.projects}`
   );
 
   if (errors.length > 0) {

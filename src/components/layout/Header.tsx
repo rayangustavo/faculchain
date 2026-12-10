@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
 import { useLocale, useTranslations } from "next-intl";
 import {
@@ -26,6 +26,28 @@ export function Header({ searchEntries }: { searchEntries: SearchEntry[] }) {
   const { resolvedTheme, setTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [libOpen, setLibOpen] = useState(false);
+  const libMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!libOpen) return;
+    const handlePointerDown = (event: MouseEvent) => {
+      if (
+        libMenuRef.current &&
+        !libMenuRef.current.contains(event.target as Node)
+      ) {
+        setLibOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setLibOpen(false);
+    };
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [libOpen]);
 
   const toggleLocale = () => {
     const nextLocale = locale === "pt" ? "en" : "pt";
@@ -39,9 +61,10 @@ export function Header({ searchEntries }: { searchEntries: SearchEntry[] }) {
   ];
 
   const libraryLinks = [
-    { href: "/courses", label: t("courses") },
-    { href: "/books", label: t("books") },
+    { href: "/articles", label: t("articles") },
     { href: "/papers", label: t("papers") },
+    { href: "/books", label: t("books") },
+    { href: "/courses", label: t("courses") },
     { href: "/projects", label: t("projects") },
   ];
 
@@ -72,22 +95,27 @@ export function Header({ searchEntries }: { searchEntries: SearchEntry[] }) {
               </Link>
             ))}
 
-            <div className="relative">
+            <div ref={libMenuRef} className="relative">
               <button
                 type="button"
                 onClick={() => setLibOpen((o) => !o)}
-                onBlur={() => setTimeout(() => setLibOpen(false), 150)}
+                aria-expanded={libOpen}
+                aria-haspopup="menu"
                 className="flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition hover:bg-muted hover:text-foreground"
               >
                 {t("library")}
                 <ChevronDown className="h-3.5 w-3.5" />
               </button>
               {libOpen && (
-                <div className="absolute left-0 top-full mt-1 w-44 rounded-lg border border-border bg-card p-1 shadow-lg">
+                <div
+                  role="menu"
+                  className="absolute left-0 top-full mt-1 w-44 rounded-lg border border-border bg-card p-1 shadow-lg"
+                >
                   {libraryLinks.map((item) => (
                     <Link
                       key={item.href}
                       href={item.href}
+                      role="menuitem"
                       onClick={() => setLibOpen(false)}
                       className="block rounded-md px-3 py-2 text-sm text-muted-foreground transition hover:bg-muted hover:text-foreground"
                     >

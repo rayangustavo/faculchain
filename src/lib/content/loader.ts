@@ -3,6 +3,7 @@ import path from "node:path";
 import YAML from "yaml";
 import { z } from "zod";
 import {
+  ArticlesFileSchema,
   BooksFileSchema,
   CoursesFileSchema,
   FlashcardDeckSchema,
@@ -10,6 +11,7 @@ import {
   ProjectsFileSchema,
   QuizSchema,
   RoadmapSchema,
+  type ArticleItem,
   type BookItem,
   type CourseItem,
   type FlashcardDeck,
@@ -188,11 +190,52 @@ export function getProjects(locale: AppLocale): LocalizedResult<ProjectItem[]> {
   };
 }
 
+export function getArticles(locale: AppLocale): LocalizedResult<ArticleItem[]> {
+  const resolved = resolveLocalizedFile(locale, path.join("resources", "articles.yaml"));
+  const parsed = readYamlFile(resolved.fullPath, ArticlesFileSchema);
+  return {
+    data: parsed.items,
+    isFallback: resolved.isFallback,
+    sourceFile: resolved.sourceFile,
+  };
+}
+
+export function getArticleById(
+  locale: AppLocale,
+  id: string
+): LocalizedResult<ArticleItem> | null {
+  const articles = getArticles(locale);
+  const found = articles.data.find((a) => a.id === id);
+  if (!found) return null;
+  return {
+    data: found,
+    isFallback: articles.isFallback,
+    sourceFile: articles.sourceFile,
+  };
+}
+
+export function getArticlesByTopicId(
+  locale: AppLocale,
+  topicId: string
+): ArticleItem[] {
+  return getArticles(locale).data.filter((a) =>
+    a.relatedTopicIds.includes(topicId)
+  );
+}
+
 export interface SearchEntry {
   id: string;
   title: string;
   subtitle: string;
-  category: "roadmap" | "topic" | "quiz" | "course" | "book" | "paper" | "project";
+  category:
+    | "roadmap"
+    | "topic"
+    | "quiz"
+    | "course"
+    | "book"
+    | "paper"
+    | "article"
+    | "project";
   href: string;
 }
 
@@ -260,6 +303,16 @@ export function buildSearchIndex(locale: AppLocale): SearchEntry[] {
     });
   }
 
+  for (const article of getArticles(locale).data) {
+    entries.push({
+      id: `article:${article.id}`,
+      title: article.title,
+      subtitle: `${article.authors} · ${article.source} (${article.year})`,
+      category: "article",
+      href: `/articles/${article.id}`,
+    });
+  }
+
   for (const project of getProjects(locale).data) {
     entries.push({
       id: `project:${project.id}`,
@@ -308,6 +361,7 @@ export function validateContentIntegrity(locale: AppLocale = "pt"): {
     courses: number;
     books: number;
     papers: number;
+    articles: number;
     projects: number;
   };
 } {
@@ -319,6 +373,7 @@ export function validateContentIntegrity(locale: AppLocale = "pt"): {
   const courses = getCourses(locale).data;
   const books = getBooks(locale).data;
   const papers = getPapers(locale).data;
+  const articles = getArticles(locale).data;
   const projects = getProjects(locale).data;
 
   const roadmapSlugs = new Set<string>();
@@ -397,6 +452,26 @@ export function validateContentIntegrity(locale: AppLocale = "pt"): {
     }
   }
 
+  const articleIds = new Set<string>();
+  for (const article of articles) {
+    if (articleIds.has(article.id)) {
+      errors.push(`Duplicate article id: ${article.id}`);
+    }
+    articleIds.add(article.id);
+    if (!roadmapSlugs.has(article.track)) {
+      errors.push(
+        `Article ${article.id} references unknown track: ${article.track}`
+      );
+    }
+    for (const topicId of article.relatedTopicIds) {
+      if (!topicIds.has(topicId)) {
+        errors.push(
+          `Article ${article.id} references unknown relatedTopicId: ${topicId}`
+        );
+      }
+    }
+  }
+
   for (const cycle of detectCycles(roadmapEdges)) {
     errors.push(`Cycle detected in roadmap prerequisites: ${cycle}`);
   }
@@ -414,6 +489,7 @@ export function validateContentIntegrity(locale: AppLocale = "pt"): {
       courses: courses.length,
       books: books.length,
       papers: papers.length,
+      articles: articles.length,
       projects: projects.length,
     },
   };
